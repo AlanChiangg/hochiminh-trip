@@ -185,6 +185,11 @@
   }
   .warn{background:var(--terra-soft);color:var(--terra);border:1px solid rgba(192,74,43,.28)}
   .okb{background:var(--ok-soft);color:var(--ok);border:1px solid rgba(62,123,79,.28)}
+  .leg{
+    display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:4px 9px;
+    border-radius:6px;background:var(--ink-soft);border:1px dashed var(--rule);
+    font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.45
+  }
   .acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
   .pill{
     display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;
@@ -362,17 +367,20 @@ const TRIP = [
       {
         t:'16:50 抵達', ic:'✈️', k:'move', nm:'桃園 → 胡志明 新山一機場 SGN',
         sb:'12:00–12:30 桃園機場集合、14:00 起飛（台灣時間）｜入境記得出示電子簽證＋數位入境卡 QR Code，8 人入境領行李約抓 60–75 分鐘',
+        nxt:'🚗 機場接送約 30–45 分（週五傍晚易塞）→ 飯店',
         q:'Tan Son Nhat International Airport', nav:false
       },
       {
         t:'18:15', ic:'🚗', k:'move', nm:'機場接送 → 飯店放行李',
-        sb:'已預約機場接送，車程約 30–45 分鐘（週五傍晚市區易塞車）｜先回 Silverland Sil 放行李再出門換錢',
+        sb:'已預約機場接送｜先回 Silverland Sil 放行李再出門換錢',
+        nxt:'🚶 步行約 7 分 → Hưng Long 換錢所',
         q:HOTELS.sil.q, stay:'sil', mode:'driving', tl:'飯店'
       },
       {
         t:'18:30', ic:'💱', k:'spot', nm:'換錢 Hưng Long Money Changer',
         warn:'⚠️ 20:00 關門・放完行李第一時間先衝',
-        sb:'離飯店走路約 7 分鐘的高匯率換錢所（86 Mạc Thị Bưởi）｜帶台幣或美金現鈔',
+        sb:'高匯率換錢所（86 Mạc Thị Bưởi）｜帶台幣或美金現鈔',
+        nxt:'🚕 Grab 約 12–15 分 → Bếp Cuốn Sài Gòn',
         q:'Hưng Long Money Exchange 86 Mạc Thị Bưởi',
         addr:'86 Mạc Thị Bưởi, Bến Nghé, Quận 1, TP. Hồ Chí Minh', mode:'walking'
       },
@@ -380,6 +388,7 @@ const TRIP = [
         t:'19:30', ic:'🍽️', k:'food', nm:'晚餐：Bếp Cuốn Sài Gòn',
         warn:'⚠️ 8 人需先訂位・最後點餐 21:00',
         sb:'越式合菜、春捲與越式煎餅（營業 10:30–22:00）｜換完錢直接叫兩台 Grab 過去',
+        nxt:'🚕 Grab 約 10–12 分 → Miu Miu Spa',
         q:'Bếp Cuốn Sài Gòn 76 Võ Văn Tần',
         addr:'76 Võ Văn Tần, Phường 6, Quận 3, TP. Hồ Chí Minh',
         tel:'+84 93 558 1589', mode:'driving'
@@ -387,7 +396,8 @@ const TRIP = [
       {
         t:'21:15', ic:'💆', k:'spot', nm:'全身按摩：Miu Miu Spa 1 / 2 館',
         warn:'⚠️ 8 人需官網預約（備註可拆 1/2 館 4+4）',
-        sb:'週五營業至 23:00（最後預約 22:00）｜全身紓壓按摩，按完走回飯店只要 3 分鐘！',
+        sb:'週五營業至 23:00（最後預約 22:00）｜全身紓壓按摩，按完超快就能回房休息',
+        nxt:'🚶 按完步行約 3 分 → 回飯店',
         q:'Miu Miu Spa 1 04 Chu Mạnh Trinh',
         addr:'04 Chu Mạnh Trinh, Bến Nghé, Quận 1, TP. Hồ Chí Minh',
         url:'https://miumiuspa.com/', ul:'官網預約', mode:'walking'
@@ -395,11 +405,12 @@ const TRIP = [
     ]
   },
   {
-    date:'2026-12-19', d:'12/19', w:'六', title:'市中心散步・洗頭・4P\'s', stay:[['sil',0]],
+    date:'2026-12-19', d:'12/19', w:'六', title:'市中心散步・4P\'s・洗頭', stay:[['sil',0]],
     items:[
       {
         t:'09:30', ic:'☕', k:'food', nm:'早餐：Little HaNoi Egg Coffee',
-        sb:'招牌雞蛋咖啡配吐司早午餐（營業 07:00–21:30）｜現場候位，8 人可能拆桌',
+        sb:'飯店搭 Grab 約 8–10 分｜招牌雞蛋咖啡配吐司早午餐（營業 07:00–21:30），現場候位 8 人可能拆桌',
+        nxt:'🚕 Grab 約 8–10 分（步行約 20 分）→ 郵政局＆書街',
         q:'Little HaNoi Egg Coffee 119/5 Yersin',
         mapUrl:'https://maps.app.goo.gl/ZjYgKcWZwTuGqGkJ9',
         addr:'119/5 Yersin, Phạm Ngũ Lão, Quận 1, TP. Hồ Chí Minh', mode:'driving'
@@ -407,6 +418,7 @@ const TRIP = [
       {
         t:'10:45', ic:'🏤', k:'spot', nm:'西貢中心郵政局 ＆ 胡志明市書街',
         sb:'法式百年郵局拍照寄明信片（週六 07:00–18:00），緊鄰林蔭書街（08:00–21:00）走路 1 分鐘就到',
+        nxt:'🚶 步行約 12 分（Grab 約 5 分）→ Bếp Mẹ Ỉn',
         q:'Saigon Central Post Office',
         mapUrl:'https://maps.app.goo.gl/1zuwktkBCFurGKNK9',
         addr:'2 Công xã Paris, Bến Nghé, Quận 1, TP. Hồ Chí Minh',
@@ -416,30 +428,34 @@ const TRIP = [
         t:'12:00', ic:'🍽️', k:'food', nm:'午餐：Bếp Mẹ Ỉn',
         warn:'⚠️ 週六中午熱門・8 人建議先訂位',
         sb:'米其林必比登推薦越南家常菜（有冷氣｜營業 10:30–22:30）｜必點越式煎餅、鳳梨炒飯',
+        nxt:'🚶 步行約 6 分 → 高島屋 Saigon Centre',
         q:'Bếp Mẹ Ỉn 136/9 Lê Thánh Tôn',
         mapUrl:'https://maps.app.goo.gl/4PfYCDdnGoQDLeky6',
         addr:'136/9 Lê Thánh Tôn, Bến Thành, Quận 1, TP. Hồ Chí Minh', mode:'walking'
       },
       {
         t:'13:30', ic:'🛍️', k:'spot', nm:'市中心逛街：高島屋 / 濱城市場周邊',
-        sb:'Saigon Centre 高島屋百貨（週六 09:30–22:00）｜吹冷氣逛越南本地品牌、找間咖啡廳休息聊天',
+        sb:'Saigon Centre 高島屋百貨（週六 09:30–22:00）｜吹冷氣逛越南本地品牌、找間咖啡廳休息聊天，逛完直接出發吃晚餐',
+        nxt:'🚕 Grab 約 10–12 分 → Pizza 4P\'s（18:40 出發最穩）',
         q:'Saigon Centre Takashimaya 65 Lê Lợi',
         addr:'65 Lê Lợi, Bến Nghé, Quận 1, TP. Hồ Chí Minh', mode:'walking'
       },
       {
-        t:'17:00', ic:'💆', k:'spot', nm:'純越式洗頭：Serene Head Spa',
-        warn:'⚠️ 8 人需先預約・今日只做洗頭＋肩頸紓壓',
-        sb:'離飯店走路約 5 分鐘（營業 09:30–22:30）｜洗頭約 60–75 分鐘，18:30 前結束清爽去吃晚餐',
-        q:'Serene Spa Saigon 54 Đông Du',
-        addr:'54 Đông Du, Bến Nghé, Quận 1, TP. Hồ Chí Minh',
-        url:'https://serenespa.vn/', ul:'官網預約', mode:'walking'
-      },
-      {
         t:'19:00', ic:'🍕', k:'food', nm:'晚餐：Pizza 4P\'s Hai Bà Trưng',
         ok:'✅ 已預約 19:00',
-        sb:'營業 10:00–23:00｜必點布拉塔起司帕瑪火腿披薩、螃蟹奶油義大利麵；從 Serene 搭車約 10 分鐘',
+        sb:'營業 10:00–23:00｜必點布拉塔起司帕瑪火腿披薩、螃蟹奶油義大利麵｜8 人用餐抓到約 20:40 叫車去洗頭',
+        nxt:'🚕 Grab 約 10–15 分 → Serene Head Spa',
         q:"Pizza 4P's 151B Hai Bà Trưng",
         addr:'151B Hai Bà Trưng, Phường 6, Quận 3, TP. Hồ Chí Minh', mode:'driving'
+      },
+      {
+        t:'21:00', ic:'💆', k:'spot', nm:'純越式洗頭：Serene Head Spa',
+        warn:'⚠️ 8 人需先預約・今日只做洗頭＋肩頸紓壓',
+        sb:'營業至 22:30–23:00｜選 60–70 分鐘方案最充裕（若選 90 分鐘預約時順便確認結束時間）；洗完香噴噴直接走回飯店睡覺！',
+        nxt:'🚶 洗完步行約 5 分 → 回飯店',
+        q:'Serene Spa Saigon 54 Đông Du',
+        addr:'54 Đông Du, Bến Nghé, Quận 1, TP. Hồ Chí Minh',
+        url:'https://serenespa.vn/', ul:'官網預約', mode:'driving'
       },
     ]
   },
@@ -449,7 +465,8 @@ const TRIP = [
       {
         t:'09:30', ic:'🥖', k:'food', nm:'早午餐：Bánh Mì Chấm Hung Tubes',
         warn:'⚠️ 對面粉紅教堂週日 10:30–16:30 午休，10:30 前拍完',
-        sb:'粉紅教堂一帶的沾醬法國麵包配熱肉丸／肉醬（營業 06:30–21:00）｜對面就是新定教堂（粉紅教堂）',
+        sb:'飯店搭 Grab 約 12–15 分｜粉紅教堂一帶的沾醬法國麵包（營業 06:30–21:00），對面走路 2 分就是粉紅教堂',
+        nxt:'🚕 Grab 約 5–8 分（步行約 14 分）→ Quán Thuý 94',
         q:'Bánh Mì Chấm Hung Tubes 315/18 Hai Bà Trưng',
         mapUrl:'https://maps.app.goo.gl/W5vAShtbNt1woqaeA',
         addr:'315/18 Hai Bà Trưng, Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh', mode:'driving'
@@ -457,20 +474,23 @@ const TRIP = [
       {
         t:'11:30', ic:'🦀', k:'food', nm:'午餐 ①：Quán Thuý 94（炒蟹肉冬粉）',
         sb:'米其林推薦炒蟹肉冬粉、炸蟹肉春捲（二樓有冷氣｜營業 09:00–21:00）｜店名叫 94 但門牌是 84 號',
+        nxt:'🚶 步行約 6 分 → Bánh Canh Cua 87',
         q:'Quán Thuý 94 Cũ 84 Đinh Tiên Hoàng',
         mapUrl:'https://maps.app.goo.gl/FMFzrsWukie8AzaE7',
         addr:'84 Đinh Tiên Hoàng, Đa Kao, Quận 1, TP. Hồ Chí Minh', mode:'driving'
       },
       {
         t:'12:30', ic:'🍜', k:'food', nm:'午餐 ②：Bánh Canh Cua 87（螃蟹粗米粉）',
-        sb:'就在 Quán Thuý 94 旁邊步行可達！在地人氣螃蟹粗米粉湯（營業 11:00–20:00，街邊無冷氣、8 人可能拆桌）',
+        sb:'在地人氣螃蟹粗米粉湯（營業 11:00–20:00，街邊無冷氣、8 人可能拆桌）',
+        nxt:'🚶 步行約 8 分（Grab 約 4 分）→ Nhà Ba Teria',
         q:'Bánh Canh Cua 87 87 Trần Khắc Chân',
         mapUrl:'https://maps.app.goo.gl/34kEt666kLwCUFoc8',
         addr:'87 Trần Khắc Chân, Tân Định, Quận 1, TP. Hồ Chí Minh', mode:'walking'
       },
       {
         t:'13:30', ic:'🍵', k:'food', nm:'下午茶：Nhà Ba Teria（手刷抹茶）',
-        sb:'就在同一區超順路！手刷抹茶與精品咖啡（營業 07:30–22:00），吹冷氣休息聊天，約 15:50 叫車回市中心',
+        sb:'就在同一區超順路！手刷抹茶與精品咖啡（營業 07:30–22:00），吹冷氣休息聊天',
+        nxt:'🚕 Grab 約 12–15 分 → 大劇院（16:00 前叫車最穩）',
         q:'Nhà Ba Teria 72/17 Trần Quốc Toản',
         mapUrl:'https://maps.app.goo.gl/fzzTTiShh3ZoKF5a6',
         addr:'72/17 Trần Quốc Toản, Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh', mode:'driving'
@@ -478,7 +498,8 @@ const TRIP = [
       {
         t:'16:25', ic:'🚌', k:'spot', nm:'夜間雙層觀光巴士（17:00 發車）',
         warn:'⚠️ 16:30 前大劇院換實體票・搶二樓露天前排',
-        sb:'胡志明市大劇院集合（離飯店走 5 分鐘）｜Klook 夜間導覽 17:00 場（約 50 分鐘），17:30 日落一趟看齊夕陽轉夜景！',
+        sb:'胡志明市大劇院上下車｜Klook 夜間導覽 17:00 場（約 50 分鐘），17:30 日落一趟看齊夕陽轉夜景！',
+        nxt:'🚕 Grab 約 6–8 分（步行約 15 分）→ Phở Việt Nam',
         q:'Saigon Opera House 7 Công Trường Lam Sơn',
         addr:'7 Công Trường Lam Sơn, Bến Nghé, Quận 1, TP. Hồ Chí Minh',
         url:'https://www.klook.com/zh-TW/activity/87162', ul:'Klook 票券', mode:'driving'
@@ -486,6 +507,7 @@ const TRIP = [
       {
         t:'18:15', ic:'🍜', k:'food', nm:'晚餐：Phở Việt Nam（牛肉河粉）',
         sb:'米其林必比登推薦手工牛肉河粉、石鍋生牛肉河粉（營業 06:00–03:00）｜現場排隊免訂位',
+        nxt:'🚶 步行約 5 分 → STIR 酒吧',
         q:'Phở Việt Nam 14 Phạm Hồng Thái',
         mapUrl:'https://maps.app.goo.gl/cAqeLvF1de2Dxerw9',
         addr:'14 Phạm Hồng Thái, Bến Thành, Quận 1, TP. Hồ Chí Minh', mode:'driving'
@@ -493,7 +515,8 @@ const TRIP = [
       {
         t:'19:45', ic:'🍸', k:'food', nm:'酒吧：STIR - Modern Classic Cocktail',
         warn:'⚠️ 8 人需提前 IG/FB 或電話訂位（座位不多）',
-        sb:'入選亞洲 50 大酒吧的隱密調酒吧（週日營業至 02:00）｜從 Phở Việt Nam 散步約 5 分鐘，在 Day 2 Bếp Mẹ Ỉn 巷口找樓梯上二樓',
+        sb:'入選亞洲 50 大酒吧的隱密調酒吧（週日營業至 02:00）｜在 Day 2 Bếp Mẹ Ỉn 巷口找樓梯上二樓',
+        nxt:'🚕 喝完 Grab 約 5–8 分（步行約 14 分）→ 回飯店',
         q:'STIR - Modern Classic Cocktail 136 Lê Thánh Tôn',
         mapUrl:'https://www.google.com/maps/place/STIR+-+Modern+Classic+Cocktail/@10.7737549,106.698056,17z/data=!3m1!4b1!4m6!3m5!1s0x31752f0f407e512f:0x73c5ce20912b155b!8m2!3d10.7737549!4d106.698056!16s%2Fg%2F11pq6y0268',
         addr:'1st Floor, 136 Lê Thánh Tôn, Bến Thành, Quận 1, TP. Hồ Chí Minh',
@@ -501,14 +524,16 @@ const TRIP = [
       },
       {
         alt:'備案 ①', ic:'🥃', k:'food', nm:'酒吧備案：Drinking & Healing',
-        sb:'台灣人超推的老宅工業風草本調酒（週日 17:00–02:00）｜法式老屋二樓大空間，官網可直接訂 18 人內團體位！離 STIR 搭 Grab 約 4 分鐘（走路 10 分鐘）',
+        sb:'台灣人超推的老宅工業風草本調酒（週日 17:00–02:00）｜法式老屋二樓大空間，官網可直接訂 18 人內團體位！',
+        nxt:'🚕 離 STIR 約 4 分（步行 10 分）｜喝完回飯店 Grab 約 5 分',
         q:'Drinking & Healing 25 Hồ Tùng Mậu',
         addr:'2nd Floor, 25 Hồ Tùng Mậu, Nguyễn Thái Bình, Quận 1, TP. Hồ Chí Minh',
         url:'https://drinkinghealing.com/', ul:'官網訂位', tel:'+84 934 110 110', mode:'driving'
       },
       {
         alt:'備案 ②', ic:'🍹', k:'food', nm:'酒吧備案：Layla - Eatery & Bar',
-        sb:'氣氛熱鬧適合 8 人聚會的綠意餐酒館（週日 13:00–01:00）｜就在 Day 2 洗頭 Serene 斜對面，喝完不用叫車直接散步 5 分鐘回飯店！',
+        sb:'氣氛熱鬧適合 8 人聚會的綠意餐酒館（週日 13:00–01:00）｜就在 Day 2 洗頭 Serene 斜對面',
+        nxt:'🚕 離 STIR 約 5 分｜喝完步行約 5 分直接回飯店',
         q:'Layla - Eatery & Bar 63 Đông Du',
         addr:'2nd Floor, 63 Đông Du, Bến Nghé, Quận 1, TP. Hồ Chí Minh',
         tel:'+84 28 3827 2279', mode:'driving'
@@ -520,7 +545,8 @@ const TRIP = [
     items:[
       {
         t:'09:00', ic:'🥩', k:'food', nm:'早餐：Bò Né Bà Nũi（鐵板牛排）',
-        sb:'越式鐵板牛排＋太陽蛋配法國麵包（營業 07:00–22:00）｜在地人氣小店',
+        sb:'飯店搭 Grab 約 8 分｜越式鐵板牛排＋太陽蛋配法國麵包（營業 07:00–22:00）',
+        nxt:'🚶 步行約 9 分（Grab 約 4 分）→ Cà phê Linh',
         q:'Bò Né Bà Nũi 94 Nguyễn Thái Bình',
         mapUrl:'https://maps.app.goo.gl/bo7GKgSQ2Aj1SHZD7',
         addr:'94 Nguyễn Thái Bình, Nguyễn Thái Bình, Quận 1, TP. Hồ Chí Minh', mode:'driving'
@@ -528,6 +554,7 @@ const TRIP = [
       {
         t:'10:30', ic:'☕', k:'food', nm:'咖啡：Cà phê Linh',
         sb:'復古懷舊越式咖啡廳（營業 07:00–02:00），喝杯越式冰咖啡休息',
+        nxt:'🚶 步行約 4 分到濱城市場 ➔ 再走約 8 分到 Huynh Hoa',
         q:'Cà phê Linh 1 Trương Định',
         mapUrl:'https://maps.app.goo.gl/udeLgpx8Bfuczy9M8',
         addr:'1 Trương Định, Bến Thành, Quận 1, TP. Hồ Chí Minh', mode:'walking'
@@ -536,6 +563,7 @@ const TRIP = [
         t:'11:30', ic:'🥖', k:'food', nm:'逛濱城市場 ＋ Bánh Mì Huynh Hoa',
         warn:'⚠️ 只收現金・份量超大建議兩人分一條',
         sb:'先逛濱城市場（06:00–19:00）再買超人氣法國麵包（營業 06:00–22:00），旁邊有內用冷氣區',
+        nxt:'🚕 Grab 約 8–10 分（步行約 18 分）→ 咖啡公寓',
         q:'Bánh Mì Huynh Hoa 26 Lê Thị Riêng',
         mapUrl:'https://maps.app.goo.gl/s3dVSubTVwXXEZFe9',
         addr:'26 Lê Thị Riêng, Phạm Ngũ Lão, Quận 1, TP. Hồ Chí Minh', mode:'walking'
@@ -543,6 +571,7 @@ const TRIP = [
       {
         t:'14:00', ic:'🏢', k:'spot', nm:'下午茶：The Cafe Apartment 咖啡公寓',
         sb:'阮惠步行街 42 號文創咖啡大樓（約 08:00–22:00）｜搭電梯需付 3,000 VND 現金，從頂樓一層層逛下來',
+        nxt:'🚕 Grab 約 10 分 → 西貢港碼頭（15:55 出發最穩）',
         q:'The Cafe Apartment 42 Nguyễn Huệ',
         mapUrl:'https://maps.app.goo.gl/VDxZ9zotDkPmNyo57',
         addr:'42 Nguyễn Huệ, Bến Nghé, Quận 1, TP. Hồ Chí Minh', mode:'walking'
@@ -550,7 +579,8 @@ const TRIP = [
       {
         t:'16:15', ic:'⛴️', k:'spot', nm:'Icon Saigon 西貢河夕陽遊船（17:00 啟航）',
         warn:'⚠️ 西貢港碼頭報到・最晚 16:45 登船',
-        sb:'離咖啡公寓車程約 10 分鐘｜16:00 開放報到、17:00–18:00 航行看 17:31 日落＋城市點燈（以 Klook 憑證為準）',
+        sb:'16:00 開放報到、17:00–18:00 航行看 17:31 日落＋城市點燈（以 Klook 憑證為準）',
+        nxt:'🚕 下船 Grab 約 15–20 分 → Landmark 81',
         q:'Saigon Port 5 Nguyễn Tất Thành',
         addr:'5 Nguyễn Tất Thành, Phường 12, Quận 4, TP. Hồ Chí Minh',
         url:'https://www.klook.com/zh-TW/activity/158197', ul:'Klook 票券', mode:'driving'
@@ -558,14 +588,16 @@ const TRIP = [
       {
         t:'18:30', ic:'🌃', k:'spot', nm:'Landmark 81 Skyview 夜景 ＋ 商場晚餐',
         warn:'⚠️ 先至 B1 櫃台換票・最晚 20:30 入場',
-        sb:'下船搭 Grab 約 15–20 分鐘｜開放 10:00–22:00，看完 360 度高空夜景後約 19:45 在商場吃晚餐，20:45 搭車回飯店對面',
+        sb:'開放 10:00–22:00｜看完 360 度高空夜景後約 19:45 在商場吃晚餐',
+        nxt:'🚕 Grab 約 15–20 分 → Golden Lotus Spa（20:45 出發）',
         q:'Landmark 81 Skyview 720A Điện Biên Phủ',
         addr:'720A Điện Biên Phủ, Phường 22, Bình Thạnh, TP. Hồ Chí Minh', mode:'driving'
       },
       {
         t:'21:15', ic:'💆', k:'spot', nm:'全身按摩：Golden Lotus Spa（飯店正對面）',
         warn:'⚠️ 8 人需先預約・90 分療程最後預約 21:30',
-        sb:'隔兩天再按 90 分鐘全身紓壓！營業 09:00–23:00，就在飯店正對面走 1 分鐘回房睡覺｜同街備案：Temple Leaf Spa（32 號，開到 23:30）',
+        sb:'隔兩天再按 90 分鐘全身紓壓！營業 09:00–23:00｜同街備案：Temple Leaf Spa（32 號，開到 23:30）',
+        nxt:'🚶 過馬路步行 1 分 → 回飯店',
         q:'Golden Lotus Spa 15 Thái Văn Lung',
         addr:'15 Thái Văn Lung, Bến Nghé, Quận 1, TP. Hồ Chí Minh', mode:'driving'
       },
@@ -576,23 +608,27 @@ const TRIP = [
     items:[
       {
         t:'10:00', ic:'🧳', k:'stay', nm:'退房・寄放行李＆最後採買',
-        sb:'退房後行李先寄放 Silverland Sil 櫃檯｜可逛高島屋 B2 超市（09:30 開門）或市中心買腰果、越南咖啡、Marou 巧克力',
+        sb:'退房後行李先寄放 Silverland Sil 櫃檯｜步行約 8 分到高島屋 B2 超市（09:30 開門）買腰果、越南咖啡、Marou 巧克力',
+        nxt:'🚶 步行約 6 分 → 市中心午餐',
         q:'Saigon Centre Takashimaya 65 Lê Lợi',
         addr:'65 Lê Lợi, Bến Nghé, Quận 1, TP. Hồ Chí Minh', stay:'sil', mode:'walking'
       },
       {
         t:'12:00', ic:'🍽️', k:'food', nm:'午餐：飯店周邊補齊口袋名單',
         sb:'把前幾天還沒吃到的市中心美食補齊',
+        nxt:'🚶 步行約 12 分（Grab 約 5 分）→ 回飯店領行李',
         q:'Bến Thành Market', mode:'walking'
       },
       {
         t:'14:30', ic:'🏨', k:'stay', nm:'回飯店領行李、稍作休息',
         sb:'檢查護照、退稅單與隨身物品',
+        nxt:'🚗 15:00 準時搭機場接送，車程約 30–45 分 → 新山一機場',
         q:HOTELS.sil.q, stay:'sil', mode:'walking', tl:'飯店'
       },
       {
         t:'15:00', ic:'🚗', k:'move', nm:'機場接送 → 新山一機場',
         sb:'已預約 15:00 接送，車程約 30–45 分鐘｜國際線建議起飛前 3 小時到機場',
+        nxt:'✈️ 報到、退稅、出境候機（18:00 起飛）',
         q:'Tan Son Nhat International Airport', mode:'driving', tl:'新山一機場'
       },
       {
@@ -615,8 +651,8 @@ const INFO = {
     {nm:'預約 Day 1 19:30 晚餐 Bếp Cuốn Sài Gòn（8 人）', sb:'週五晚上熱門，建議提早致電或私訊訂位', tel:'+84 93 558 1589'},
     {nm:'預約 Day 1 21:15 Miu Miu Spa 1 / 2 館（8 人）', sb:'官網預約時備註可拆 1/2 館（4+4）同時進行', url:'https://miumiuspa.com/', ul:'官網預約'},
     {nm:'預約 Day 2 12:00 午餐 Bếp Mẹ Ỉn（8 人）', sb:'週六中午米其林名店座位不多，建議先訂位'},
-    {nm:'預約 Day 2 17:00 Serene Head Spa 純洗頭（8 人）', sb:'確認 8 位同時洗頭或分批，只選越式洗頭＋肩頸紓壓方案', url:'https://serenespa.vn/', ul:'官網預約'},
     {nm:'確認 Day 2 19:00 Pizza 4P\'s 訂位（✅ 已預約）', sb:'Hai Bà Trưng 店 8 人席位，出發前再確認一次預約信'},
+    {nm:'預約 Day 2 21:00 Serene Head Spa 純洗頭（8 人）', sb:'晚餐後過去，選 60–70 分鐘越式洗頭＋肩頸紓壓最充裕（若選 90 分鐘順便確認最晚結束時間）', url:'https://serenespa.vn/', ul:'官網預約'},
     {nm:'預約 Day 3 19:45 酒吧 STIR（8 人）', sb:'亞洲 50 大調酒吧座位有限，務必提早 IG/FB 私訊或致電預約', tel:'+84 788 333 136'},
     {nm:'預約 Day 4 21:15 Golden Lotus Spa（8 人）', sb:'飯店正對面（15 Thái Văn Lung），約 90 分鐘全身按摩；滿額備案為同街 32 號 Temple Leaf Spa'},
     {nm:'Klook 票券 ①：Day 3 17:00 夜間雙層觀光巴士 × 8', sb:'確認已購票且選夜間導覽 17:00 場（16:30 前大劇院換票）', url:'https://www.klook.com/zh-TW/activity/87162', ul:'Klook #87162'},
@@ -812,6 +848,7 @@ function renderDay(i){
            '<div class="nm">'+esc(it.nm)+'</div>'+
            (it.sb?'<div class="sb">'+esc(it.sb)+'</div>':'')+
            (acts?'<div class="acts">'+acts+'</div>':'')+
+           (it.nxt?'<div class="leg">↳ '+esc(it.nxt)+'</div>':'')+
          '</div></div>';
       return;
     }
@@ -828,6 +865,7 @@ function renderDay(i){
          (it.ok?'<div class="okb">'+esc(it.ok)+'</div>':'')+
          (it.sb?'<div class="sb">'+esc(it.sb)+'</div>':'')+
          (acts?'<div class="acts">'+acts+'</div>':'')+
+         (it.nxt?'<div class="leg">↳ '+esc(it.nxt)+'</div>':'')+
        '</div></div>';
   });
   h+='</div></div>';
