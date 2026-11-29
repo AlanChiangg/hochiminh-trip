@@ -170,6 +170,9 @@
   .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;padding:2px 6px;border-radius:3px;font-weight:700;line-height:1.2}
   .tag.now{background:var(--terra);color:#fff}
   .tag.next{border:1px solid var(--terra);color:var(--terra)}
+  .tag.alt{background:var(--gold-soft);color:var(--gold-ink);border:1px solid rgba(201,146,31,.35)}
+  .it.alt{grid-template-columns:40px 1fr;background:rgba(30,42,38,.022);padding-left:27px}
+  .it.alt::before{content:"";position:absolute;left:15px;top:12px;bottom:12px;width:2px;background:var(--rule)}
   .it .nm{font-size:15.5px;font-weight:600;line-height:1.35;letter-spacing:-.005em}
   .it .vn{font-size:12px;color:var(--muted);margin-top:1px}
   .it .sb{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:4px}
@@ -287,6 +290,7 @@
     .h1{padding-right:12px}.h2{padding-left:12px}
     .it{grid-template-columns:22px 36px 1fr;gap:0 10px;padding:13px 13px}
     .it.pr{grid-template-columns:22px 1fr}
+    .it.alt{grid-template-columns:36px 1fr;padding-left:23px}
     .it .ic{width:36px;height:36px;font-size:18px}
     .kv{grid-template-columns:1fr;gap:4px}
   }
@@ -495,6 +499,20 @@ const TRIP = [
         addr:'1st Floor, 136 Lê Thánh Tôn, Bến Thành, Quận 1, TP. Hồ Chí Minh',
         tel:'+84 788 333 136', guide:'stir', mode:'walking'
       },
+      {
+        alt:'備案 ①', ic:'🥃', k:'food', nm:'酒吧備案：Drinking & Healing',
+        sb:'台灣人超推的老宅工業風草本調酒（週日 17:00–02:00）｜法式老屋二樓大空間，官網可直接訂 18 人內團體位！離 STIR 搭 Grab 約 4 分鐘（走路 10 分鐘）',
+        q:'Drinking & Healing 25 Hồ Tùng Mậu',
+        addr:'2nd Floor, 25 Hồ Tùng Mậu, Nguyễn Thái Bình, Quận 1, TP. Hồ Chí Minh',
+        url:'https://drinkinghealing.com/', ul:'官網訂位', tel:'+84 934 110 110', mode:'driving'
+      },
+      {
+        alt:'備案 ②', ic:'🍹', k:'food', nm:'酒吧備案：Layla - Eatery & Bar',
+        sb:'氣氛熱鬧適合 8 人聚會的綠意餐酒館（週日 13:00–01:00）｜就在 Day 2 洗頭 Serene 斜對面，喝完不用叫車直接散步 5 分鐘回飯店！',
+        q:'Layla - Eatery & Bar 63 Đông Du',
+        addr:'2nd Floor, 63 Đông Du, Bến Nghé, Quận 1, TP. Hồ Chí Minh',
+        tel:'+84 28 3827 2279', mode:'driving'
+      },
     ]
   },
   {
@@ -657,16 +675,16 @@ function hotelAt(day,min){ let h=null; (day.stay||[]).forEach(([k,from])=>{ if(m
 const prepDone=()=>INFO.prep.filter((_,j)=>PREP[j]).length;
 const beforeTrip=()=>todayIdx()<0 && dayDiff(localNow().date,TRIP[0].date)>0;
 
-/* 現在進行中 / 下一站：以時間為準，已勾選的會自動往下推 */
+/* 現在進行中 / 下一站：以時間為準，已勾選的會自動往下推（跳過備案項目） */
 function progress(i,min){
   const items=TRIP[i].items; let base=-1;
   if(!items.length) return {cur:-1,next:-1,all:false};
-  items.forEach((it,j)=>{ const s=startMin(it.t); if(s!==null && s<=min) base=j });
+  items.forEach((it,j)=>{ if(it.alt) return; const s=startMin(it.t); if(s!==null && s<=min) base=j });
   let cur=base;
-  while(cur>=0 && cur<items.length && DONE[i+'-'+cur]) cur++;
+  while(cur>=0 && cur<items.length && (items[cur].alt || DONE[i+'-'+cur])) cur++;
   if(cur>=items.length) return {cur:-1,next:-1,all:true};
   let next=cur<0?0:cur+1;
-  while(next<items.length && DONE[i+'-'+next]) next++;
+  while(next<items.length && (items[next].alt || DONE[i+'-'+next])) next++;
   if(next>=items.length) next=-1;
   return {cur,next,all:false};
 }
@@ -771,7 +789,8 @@ function renderToday(i,now,pr){
 function renderDay(i){
   const day=TRIP[i], now=localNow(), isToday=day.date===now.date;
   const pr=isToday?progress(i,now.min):{cur:-1,next:-1};
-  const total=day.items.length, done=day.items.filter((_,j)=>DONE[i+'-'+j]).length;
+  const mainItems=day.items.filter(it=>!it.alt);
+  const total=mainItems.length, done=day.items.filter((it,j)=>!it.alt && DONE[i+'-'+j]).length;
   let h=isToday?renderToday(i,now,pr):'';
   if(beforeTrip() && i===0) h+=renderPrepCard();
   h+='<div class="panel"><div class="head"><h2><small>'+day.d+'（'+day.w+'）</small>'+esc(day.title)+'</h2>'+
@@ -784,10 +803,21 @@ function renderDay(i){
   }
   h+='<div class="list">';
   day.items.forEach((it,j)=>{
+    const acts=itemActs(it,false);
+    if(it.alt){
+      h+='<div class="it alt">'+
+         '<div class="ic '+it.k+'">'+it.ic+'</div>'+
+         '<div class="c">'+
+           '<div class="t"><span class="tag alt">'+esc(it.alt)+'</span></div>'+
+           '<div class="nm">'+esc(it.nm)+'</div>'+
+           (it.sb?'<div class="sb">'+esc(it.sb)+'</div>':'')+
+           (acts?'<div class="acts">'+acts+'</div>':'')+
+         '</div></div>';
+      return;
+    }
     const id=i+'-'+j, on=DONE[id]?'1':'0';
     const st=j===pr.cur?'now':j===pr.next?'next':'';
     const tag=st==='now'?'<span class="tag now">NOW</span>':st==='next'?'<span class="tag next">NEXT</span>':'';
-    const acts=itemActs(it,false);
     h+='<div class="it'+(st==='now'?' now':'')+'" data-on="'+on+'" data-id="'+id+'">'+
        '<div class="box" role="checkbox" aria-checked="'+(on==='1')+'" tabindex="0" aria-label="標記完成">'+CHECK+'</div>'+
        '<div class="ic '+it.k+'">'+it.ic+'</div>'+
