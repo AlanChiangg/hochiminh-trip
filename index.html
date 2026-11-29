@@ -29,12 +29,13 @@
     --jade-soft:rgba(30,106,86,.08);
     --on-jade:#FFFFFF;
     --terra:#C04A2B;
-    --terra-soft:rgba(192,74,43,.08);
+    --terra-soft:rgba(192,74,43,.09);
     --gold:#C9921F;
     --gold-ink:#8C6512;
     --gold-soft:rgba(201,146,31,.12);
     --ink-soft:rgba(30,42,38,.05);
     --ok:#3E7B4F;
+    --ok-soft:rgba(62,123,79,.1);
     --scrim:rgba(16,20,18,.55);
     --shadow:0 1px 0 rgba(30,42,38,.05), 0 8px 22px -14px rgba(30,42,38,.3);
     --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
@@ -54,7 +55,7 @@
     -webkit-tap-highlight-color:transparent;
     padding:env(safe-area-inset-top) 0 calc(48px + env(safe-area-inset-bottom));
   }
-  body.locked{overflow:hidden}
+  body.locked{overflow:hidden;overscroll-behavior:none}
   .wrap{max-width:720px;margin:0 auto;padding:0 16px}
   a{color:var(--jade)}
   button{font:inherit}
@@ -62,7 +63,7 @@
   /* ---- header ---- */
   header{padding:26px 0 16px}
   .eyebrow{
-    font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
     color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap
   }
   .eyebrow b{color:var(--terra);font-weight:600}
@@ -71,7 +72,7 @@
   .h2{flex:1;padding:12px 0 6px 16px;border-left:1px solid var(--rule)}
   .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
   .title{font-size:34px;font-weight:700;letter-spacing:-.01em;line-height:1.1;margin-top:6px}
-  .title small{display:block;font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.08em;color:var(--muted);margin-top:6px}
+  .title small{display:block;font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.06em;color:var(--muted);margin-top:6px}
   .n{
     font-family:var(--mono);font-size:58px;line-height:.9;font-weight:600;letter-spacing:-.05em;
     font-variant-numeric:tabular-nums;color:var(--terra);margin-top:6px
@@ -126,11 +127,16 @@
   .today .nx .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--terra);font-weight:600}
   .today .nx .t{font-family:var(--mono);font-size:12px;color:var(--terra);font-weight:600;margin-top:6px}
   .today .nx .nm{font-size:19px;font-weight:700;line-height:1.3;margin-top:2px;letter-spacing:-.01em}
-  .today .nx .sb{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+  .today .nx .sb{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.5}
   .today .nx .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
   .today .nx .acts .go{grid-column:1/-1}
   .today .done{padding:14px 15px;font-size:14px;color:var(--muted)}
   .today .quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 15px;border-top:1px solid var(--line)}
+
+  /* ---- 出發前準備 提示卡 ---- */
+  .prepcard{display:flex;align-items:center;gap:12px;padding:12px 15px}
+  .prepcard .bar{flex:1;height:8px;border-radius:4px;background:var(--ink-soft);overflow:hidden}
+  .prepcard .bar i{display:block;height:100%;background:var(--jade);border-radius:4px;transition:width .3s}
 
   /* ---- timeline items ---- */
   .list{padding:4px 0}
@@ -166,7 +172,16 @@
   .tag.next{border:1px solid var(--terra);color:var(--terra)}
   .it .nm{font-size:15.5px;font-weight:600;line-height:1.35;letter-spacing:-.005em}
   .it .vn{font-size:12px;color:var(--muted);margin-top:1px}
-  .it .sb{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:3px}
+  .it .sb{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:4px}
+  .it.pr{grid-template-columns:24px 1fr;padding:12px 15px}
+  .it.pr .box{margin-top:1px}
+  .it.pr .nm{font-size:14.5px}
+  .warn,.okb{
+    display:inline-block;font-size:11.5px;font-weight:600;line-height:1.4;
+    padding:3px 8px;border-radius:4px;margin-top:5px
+  }
+  .warn{background:var(--terra-soft);color:var(--terra);border:1px solid rgba(192,74,43,.28)}
+  .okb{background:var(--ok-soft);color:var(--ok);border:1px solid rgba(62,123,79,.28)}
   .acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
   .pill{
     display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;
@@ -179,6 +194,7 @@
   .pill.tel{border-color:var(--ok);color:var(--ok)}
   .pill.web{border-color:var(--gold);color:var(--gold-ink)}
   .pill.drv,.pill.cp{border-color:var(--gold);color:var(--gold-ink)}
+  .pill.terra{border-color:var(--terra);color:var(--terra);font-weight:600}
   .pill:active{transform:translateY(1px)}
   .big{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;font-size:13px;border-radius:10px;padding:10px 12px;white-space:normal;text-align:center}
   .big svg{width:15px;height:15px}
@@ -244,7 +260,6 @@
   .sh-foot{position:sticky;bottom:0;z-index:2;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to bottom, rgba(255,253,248,0), var(--panel) 28%)}
   .back{appearance:none;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--ink);color:var(--paper);font:700 16px var(--sans);letter-spacing:.06em;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18)}
   .back:active{transform:translateY(1px)}
-  body.locked{overscroll-behavior:none}
   .sheet:not([hidden]) ~ .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
   .drv{padding:6px 2px 4px}
   .drv .lbl{font-size:11px}
@@ -264,6 +279,7 @@
     .n{font-size:46px}
     .h1{padding-right:12px}.h2{padding-left:12px}
     .it{grid-template-columns:22px 36px 1fr;gap:0 10px;padding:13px 13px}
+    .it.pr{grid-template-columns:22px 1fr}
     .it .ic{width:36px;height:36px;font-size:18px}
     .kv{grid-template-columns:1fr;gap:4px}
   }
@@ -274,11 +290,11 @@
 <div class="wrap">
 
 <header>
-  <div class="eyebrow"><b>SÀI GÒN · 胡志明市</b><span>2026 · 12/18 – 12/22 · 5 天 4 夜</span></div>
+  <div class="eyebrow"><b>SÀI GÒN · 胡志明市</b><span>2026 · 12/18 – 12/22 · 5 天 4 夜 · 8 人行</span></div>
   <div class="hero">
     <div class="h1">
       <div class="lbl">越南・西貢</div>
-      <div class="title">胡志明之旅<small>第一郡 · Silverland Sil</small></div>
+      <div class="title">胡志明之旅<small>市中心日本街 · Silverland Sil</small></div>
     </div>
     <div class="h2">
       <div class="lbl" id="cdl">距離出發</div>
@@ -310,56 +326,276 @@ const HOTELS = {
   sil:{
     nm:'Silverland Sil Hotel & Spa', zh:'銀地 Sil 飯店',
     addr:'20-22-24 Thái Văn Lung, Phường Sài Gòn (Bến Nghé, Quận 1 cũ), TP. Hồ Chí Minh',
-    tel:'+84 28 3823 9922', q:'Silverland Sil Hotel & Spa', near:'第一郡，走到 Vincom 商場約 5 分鐘、濱城市場約 13 分鐘', d:'12/18 – 12/22（4 晚）'
+    tel:'+84 28 3823 9922', q:'Silverland Sil Hotel & Spa',
+    near:'胡志明最熱鬧的市中心日本街一帶，走路到歌劇院約 5 分鐘、高島屋約 8 分鐘、濱城市場約 13 分鐘',
+    d:'12/18 – 12/22（4 晚）'
   },
 };
 
 const TRIP = [
   {
-    date:'2026-12-18', d:'12/18', w:'五', title:'抵達・第一郡', stay:[['sil',1010]],
+    date:'2026-12-18', d:'12/18', w:'五', title:'抵達・換錢・合菜・按摩', stay:[['sil',1010]],
     items:[
-      {t:'16:50 抵達', ic:'✈️', k:'move', nm:'桃園 → 胡志明 新山一機場 SGN', sb:'桃園 14:00 起飛（台灣時間）・入境記得出示數位入境卡 QR Code', q:'Tan Son Nhat International Airport', nav:false},
-      {t:'', ic:'🚗', k:'move', nm:'接送到飯店', sb:'約 30 分鐘', q:HOTELS.sil.q, stay:'sil', mode:'driving', tl:'飯店'},
-      {t:'', ic:'💱', k:'spot', nm:'換錢 Hưng Long Money Changer', sb:'換越南盾・86 Mạc Thị Bưởi，離飯店很近', q:'Hưng Long Money Exchange 86 Mạc Thị Bưởi', mode:'walking'},
-      {t:'', ic:'🍽️', k:'food', nm:'Bếp Cuốn Sài Gòn', sb:'越南春捲・晚餐', q:'Bếp Cuốn Sài Gòn'},
+      {
+        t:'16:50 抵達', ic:'✈️', k:'move', nm:'桃園 → 胡志明 新山一機場 SGN',
+        sb:'12:00–12:30 桃園機場集合、14:00 起飛（台灣時間）｜入境記得出示電子簽證＋數位入境卡 QR Code，8 人入境領行李約抓 60–75 分鐘',
+        q:'Tan Son Nhat International Airport', nav:false
+      },
+      {
+        t:'18:15', ic:'🚗', k:'move', nm:'機場接送 → 飯店放行李',
+        sb:'已預約機場接送，車程約 30–45 分鐘（週五傍晚市區易塞車）｜先回 Silverland Sil 放行李再出門換錢',
+        q:HOTELS.sil.q, stay:'sil', mode:'driving', tl:'飯店'
+      },
+      {
+        t:'18:30', ic:'💱', k:'spot', nm:'換錢 Hưng Long Money Changer',
+        warn:'⚠️ 20:00 關門・放完行李第一時間先衝',
+        sb:'離飯店走路約 7 分鐘的高匯率換錢所（86 Mạc Thị Bưởi）｜帶台幣或美金現鈔',
+        q:'Hưng Long Money Exchange 86 Mạc Thị Bưởi',
+        addr:'86 Mạc Thị Bưởi, Bến Nghé, Quận 1, TP. Hồ Chí Minh', mode:'walking'
+      },
+      {
+        t:'19:30', ic:'🍽️', k:'food', nm:'晚餐：Bếp Cuốn Sài Gòn',
+        warn:'⚠️ 8 人需先訂位・最後點餐 21:00',
+        sb:'越式合菜、春捲與越式煎餅（營業 10:30–22:00）｜換完錢直接叫兩台 Grab 過去',
+        q:'Bếp Cuốn Sài Gòn 76 Võ Văn Tần',
+        addr:'76 Võ Văn Tần, Phường 6, Quận 3, TP. Hồ Chí Minh',
+        tel:'+84 93 558 1589', mode:'driving'
+      },
+      {
+        t:'21:15', ic:'💆', k:'spot', nm:'全身按摩：Miu Miu Spa 1 / 2 館',
+        warn:'⚠️ 8 人需官網預約（備註可拆 1/2 館 4+4）',
+        sb:'週五營業至 23:00（最後預約 22:00）｜全身紓壓按摩，按完走回飯店只要 3 分鐘！',
+        q:'Miu Miu Spa 1 04 Chu Mạnh Trinh',
+        addr:'04 Chu Mạnh Trinh, Bến Nghé, Quận 1, TP. Hồ Chí Minh',
+        url:'https://miumiuspa.com/', ul:'官網預約', mode:'walking'
+      },
     ]
   },
-  {date:'2026-12-19', d:'12/19', w:'六', title:'自由安排', stay:[['sil',0]], items:[]},
-  {date:'2026-12-20', d:'12/20', w:'日', title:'自由安排', stay:[['sil',0]], items:[]},
-  {date:'2026-12-21', d:'12/21', w:'一', title:'自由安排', stay:[['sil',0]], items:[]},
   {
-    date:'2026-12-22', d:'12/22', w:'二', title:'回程', stay:[['sil',0],[null,900]],
+    date:'2026-12-19', d:'12/19', w:'六', title:'市中心散步・洗頭・4P\'s', stay:[['sil',0]],
     items:[
-      {t:'15:00 前', ic:'🧳', k:'move', nm:'出發去機場', sb:'國際線建議起飛前 3 小時到機場', q:'Tan Son Nhat International Airport', mode:'driving', tl:'新山一機場'},
-      {t:'18:00 起飛', ic:'✈️', k:'move', nm:'胡志明 → 桃園', sb:'22:20 抵達桃園（台灣時間）', nav:false},
+      {
+        t:'09:30', ic:'☕', k:'food', nm:'早餐：Little HaNoi Egg Coffee',
+        sb:'招牌雞蛋咖啡配吐司早午餐（營業 07:00–21:30）｜現場候位，8 人可能拆桌',
+        q:'Little HaNoi Egg Coffee 119/5 Yersin',
+        mapUrl:'https://maps.app.goo.gl/ZjYgKcWZwTuGqGkJ9',
+        addr:'119/5 Yersin, Phạm Ngũ Lão, Quận 1, TP. Hồ Chí Minh', mode:'driving'
+      },
+      {
+        t:'10:45', ic:'🏤', k:'spot', nm:'西貢中心郵政局 ＆ 胡志明市書街',
+        sb:'法式百年郵局拍照寄明信片（週六 07:00–18:00），緊鄰林蔭書街（08:00–21:00）走路 1 分鐘就到',
+        q:'Saigon Central Post Office',
+        mapUrl:'https://maps.app.goo.gl/1zuwktkBCFurGKNK9',
+        addr:'2 Công xã Paris, Bến Nghé, Quận 1, TP. Hồ Chí Minh',
+        url:'https://maps.app.goo.gl/gap9NJaJjQte2PTw9', ul:'書街地圖', mode:'walking'
+      },
+      {
+        t:'12:00', ic:'🍽️', k:'food', nm:'午餐：Bếp Mẹ Ỉn',
+        warn:'⚠️ 週六中午熱門・8 人建議先訂位',
+        sb:'米其林必比登推薦越南家常菜（有冷氣｜營業 10:30–22:30）｜必點越式煎餅、鳳梨炒飯',
+        q:'Bếp Mẹ Ỉn 136/9 Lê Thánh Tôn',
+        mapUrl:'https://maps.app.goo.gl/4PfYCDdnGoQDLeky6',
+        addr:'136/9 Lê Thánh Tôn, Bến Thành, Quận 1, TP. Hồ Chí Minh', mode:'walking'
+      },
+      {
+        t:'13:30', ic:'🛍️', k:'spot', nm:'市中心逛街：高島屋 / 濱城市場周邊',
+        sb:'Saigon Centre 高島屋百貨（週六 09:30–22:00）｜吹冷氣逛越南本地品牌、找間咖啡廳休息聊天',
+        q:'Saigon Centre Takashimaya 65 Lê Lợi',
+        addr:'65 Lê Lợi, Bến Nghé, Quận 1, TP. Hồ Chí Minh', mode:'walking'
+      },
+      {
+        t:'17:00', ic:'💆', k:'spot', nm:'純越式洗頭：Serene Head Spa',
+        warn:'⚠️ 8 人需先預約・今日只做洗頭＋肩頸紓壓',
+        sb:'離飯店走路約 5 分鐘（營業 09:30–22:30）｜洗頭約 60–75 分鐘，18:30 前結束清爽去吃晚餐',
+        q:'Serene Spa Saigon 54 Đông Du',
+        addr:'54 Đông Du, Bến Nghé, Quận 1, TP. Hồ Chí Minh',
+        url:'https://serenespa.vn/', ul:'官網預約', mode:'walking'
+      },
+      {
+        t:'19:00', ic:'🍕', k:'food', nm:'晚餐：Pizza 4P\'s Hai Bà Trưng',
+        ok:'✅ 已預約 19:00',
+        sb:'營業 10:00–23:00｜必點布拉塔起司帕瑪火腿披薩、螃蟹奶油義大利麵；從 Serene 搭車約 10 分鐘',
+        q:"Pizza 4P's 151B Hai Bà Trưng",
+        addr:'151B Hai Bà Trưng, Phường 6, Quận 3, TP. Hồ Chí Minh', mode:'driving'
+      },
+    ]
+  },
+  {
+    date:'2026-12-20', d:'12/20', w:'日', title:'螃蟹大餐・抹茶・觀光巴士', stay:[['sil',0]],
+    items:[
+      {
+        t:'09:30', ic:'🥖', k:'food', nm:'早午餐：Bánh Mì Chấm Hung Tubes',
+        warn:'⚠️ 對面粉紅教堂週日 10:30–16:30 午休，10:30 前拍完',
+        sb:'粉紅教堂一帶的沾醬法國麵包配熱肉丸／肉醬（營業 06:30–21:00）｜對面就是新定教堂（粉紅教堂）',
+        q:'Bánh Mì Chấm Hung Tubes 315/18 Hai Bà Trưng',
+        mapUrl:'https://maps.app.goo.gl/W5vAShtbNt1woqaeA',
+        addr:'315/18 Hai Bà Trưng, Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh', mode:'driving'
+      },
+      {
+        t:'11:30', ic:'🦀', k:'food', nm:'午餐 ①：Quán Thuý 94（炒蟹肉冬粉）',
+        sb:'米其林推薦炒蟹肉冬粉、炸蟹肉春捲（二樓有冷氣｜營業 09:00–21:00）｜店名叫 94 但門牌是 84 號',
+        q:'Quán Thuý 94 Cũ 84 Đinh Tiên Hoàng',
+        mapUrl:'https://maps.app.goo.gl/FMFzrsWukie8AzaE7',
+        addr:'84 Đinh Tiên Hoàng, Đa Kao, Quận 1, TP. Hồ Chí Minh', mode:'driving'
+      },
+      {
+        t:'12:30', ic:'🍜', k:'food', nm:'午餐 ②：Bánh Canh Cua 87（螃蟹粗米粉）',
+        sb:'就在 Quán Thuý 94 旁邊步行可達！在地人氣螃蟹粗米粉湯（營業 11:00–20:00，街邊無冷氣、8 人可能拆桌）',
+        q:'Bánh Canh Cua 87 87 Trần Khắc Chân',
+        mapUrl:'https://maps.app.goo.gl/34kEt666kLwCUFoc8',
+        addr:'87 Trần Khắc Chân, Tân Định, Quận 1, TP. Hồ Chí Minh', mode:'walking'
+      },
+      {
+        t:'13:30', ic:'🍵', k:'food', nm:'下午茶：Nhà Ba Teria（手刷抹茶）',
+        sb:'就在同一區超順路！手刷抹茶與精品咖啡（營業 07:30–22:00），吹冷氣休息聊天，約 15:50 叫車回市中心',
+        q:'Nhà Ba Teria 72/17 Trần Quốc Toản',
+        mapUrl:'https://maps.app.goo.gl/fzzTTiShh3ZoKF5a6',
+        addr:'72/17 Trần Quốc Toản, Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh', mode:'driving'
+      },
+      {
+        t:'16:25', ic:'🚌', k:'spot', nm:'夜間雙層觀光巴士（17:00 發車）',
+        warn:'⚠️ 16:30 前大劇院換實體票・搶二樓露天前排',
+        sb:'胡志明市大劇院集合（離飯店走 5 分鐘）｜Klook 夜間導覽 17:00 場（約 50 分鐘），17:30 日落一趟看齊夕陽轉夜景！',
+        q:'Saigon Opera House 7 Công Trường Lam Sơn',
+        addr:'7 Công Trường Lam Sơn, Bến Nghé, Quận 1, TP. Hồ Chí Minh',
+        url:'https://www.klook.com/zh-TW/activity/87162', ul:'Klook 票券', mode:'driving'
+      },
+      {
+        t:'18:15', ic:'🍜', k:'food', nm:'晚餐：Phở Việt Nam（牛肉河粉）',
+        sb:'米其林必比登推薦手工牛肉河粉、石鍋生牛肉河粉（營業 06:00–03:00）｜現場排隊免訂位',
+        q:'Phở Việt Nam 14 Phạm Hồng Thái',
+        mapUrl:'https://maps.app.goo.gl/cAqeLvF1de2Dxerw9',
+        addr:'14 Phạm Hồng Thái, Bến Thành, Quận 1, TP. Hồ Chí Minh', mode:'driving'
+      },
+    ]
+  },
+  {
+    date:'2026-12-21', d:'12/21', w:'一', title:'小吃・遊船・地標81・按摩', stay:[['sil',0]],
+    items:[
+      {
+        t:'09:00', ic:'🥩', k:'food', nm:'早餐：Bò Né Bà Nũi（鐵板牛排）',
+        sb:'越式鐵板牛排＋太陽蛋配法國麵包（營業 07:00–22:00）｜在地人氣小店',
+        q:'Bò Né Bà Nũi 94 Nguyễn Thái Bình',
+        mapUrl:'https://maps.app.goo.gl/bo7GKgSQ2Aj1SHZD7',
+        addr:'94 Nguyễn Thái Bình, Nguyễn Thái Bình, Quận 1, TP. Hồ Chí Minh', mode:'driving'
+      },
+      {
+        t:'10:30', ic:'☕', k:'food', nm:'咖啡：Cà phê Linh',
+        sb:'復古懷舊越式咖啡廳（營業 07:00–02:00），喝杯越式冰咖啡休息',
+        q:'Cà phê Linh 1 Trương Định',
+        mapUrl:'https://maps.app.goo.gl/udeLgpx8Bfuczy9M8',
+        addr:'1 Trương Định, Bến Thành, Quận 1, TP. Hồ Chí Minh', mode:'walking'
+      },
+      {
+        t:'11:30', ic:'🥖', k:'food', nm:'逛濱城市場 ＋ Bánh Mì Huynh Hoa',
+        warn:'⚠️ 只收現金・份量超大建議兩人分一條',
+        sb:'先逛濱城市場（06:00–19:00）再買超人氣法國麵包（營業 06:00–22:00），旁邊有內用冷氣區',
+        q:'Bánh Mì Huynh Hoa 26 Lê Thị Riêng',
+        mapUrl:'https://maps.app.goo.gl/s3dVSubTVwXXEZFe9',
+        addr:'26 Lê Thị Riêng, Phạm Ngũ Lão, Quận 1, TP. Hồ Chí Minh', mode:'walking'
+      },
+      {
+        t:'14:00', ic:'🏢', k:'spot', nm:'下午茶：The Cafe Apartment 咖啡公寓',
+        sb:'阮惠步行街 42 號文創咖啡大樓（約 08:00–22:00）｜搭電梯需付 3,000 VND 現金，從頂樓一層層逛下來',
+        q:'The Cafe Apartment 42 Nguyễn Huệ',
+        mapUrl:'https://maps.app.goo.gl/VDxZ9zotDkPmNyo57',
+        addr:'42 Nguyễn Huệ, Bến Nghé, Quận 1, TP. Hồ Chí Minh', mode:'walking'
+      },
+      {
+        t:'16:15', ic:'⛴️', k:'spot', nm:'Icon Saigon 西貢河夕陽遊船（17:00 啟航）',
+        warn:'⚠️ 西貢港碼頭報到・最晚 16:45 登船',
+        sb:'離咖啡公寓車程約 10 分鐘｜16:00 開放報到、17:00–18:00 航行看 17:31 日落＋城市點燈（以 Klook 憑證為準）',
+        q:'Saigon Port 5 Nguyễn Tất Thành',
+        addr:'5 Nguyễn Tất Thành, Phường 12, Quận 4, TP. Hồ Chí Minh',
+        url:'https://www.klook.com/zh-TW/activity/158197', ul:'Klook 票券', mode:'driving'
+      },
+      {
+        t:'18:30', ic:'🌃', k:'spot', nm:'Landmark 81 Skyview 夜景 ＋ 商場晚餐',
+        warn:'⚠️ 先至 B1 櫃台換票・最晚 20:30 入場',
+        sb:'下船搭 Grab 約 15–20 分鐘｜開放 10:00–22:00，看完 360 度高空夜景後約 19:45 在商場吃晚餐，20:45 搭車回飯店對面',
+        q:'Landmark 81 Skyview 720A Điện Biên Phủ',
+        addr:'720A Điện Biên Phủ, Phường 22, Bình Thạnh, TP. Hồ Chí Minh', mode:'driving'
+      },
+      {
+        t:'21:15', ic:'💆', k:'spot', nm:'全身按摩：Golden Lotus Spa（飯店正對面）',
+        warn:'⚠️ 8 人需先預約・90 分療程最後預約 21:30',
+        sb:'隔兩天再按 90 分鐘全身紓壓！營業 09:00–23:00，就在飯店正對面走 1 分鐘回房睡覺｜同街備案：Temple Leaf Spa（32 號，開到 23:30）',
+        q:'Golden Lotus Spa 15 Thái Văn Lung',
+        addr:'15 Thái Văn Lung, Bến Nghé, Quận 1, TP. Hồ Chí Minh', mode:'driving'
+      },
+    ]
+  },
+  {
+    date:'2026-12-22', d:'12/22', w:'二', title:'採買・回程', stay:[['sil',0],[null,900]],
+    items:[
+      {
+        t:'10:00', ic:'🧳', k:'stay', nm:'退房・寄放行李＆最後採買',
+        sb:'退房後行李先寄放 Silverland Sil 櫃檯｜可逛高島屋 B2 超市（09:30 開門）或市中心買腰果、越南咖啡、Marou 巧克力',
+        q:'Saigon Centre Takashimaya 65 Lê Lợi',
+        addr:'65 Lê Lợi, Bến Nghé, Quận 1, TP. Hồ Chí Minh', stay:'sil', mode:'walking'
+      },
+      {
+        t:'12:00', ic:'🍽️', k:'food', nm:'午餐：飯店周邊補齊口袋名單',
+        sb:'把前幾天還沒吃到的市中心美食補齊',
+        q:'Bến Thành Market', mode:'walking'
+      },
+      {
+        t:'14:30', ic:'🏨', k:'stay', nm:'回飯店領行李、稍作休息',
+        sb:'檢查護照、退稅單與隨身物品',
+        q:HOTELS.sil.q, stay:'sil', mode:'walking', tl:'飯店'
+      },
+      {
+        t:'15:00', ic:'🚗', k:'move', nm:'機場接送 → 新山一機場',
+        sb:'已預約 15:00 接送，車程約 30–45 分鐘｜國際線建議起飛前 3 小時到機場',
+        q:'Tan Son Nhat International Airport', mode:'driving', tl:'新山一機場'
+      },
+      {
+        t:'18:00 起飛', ic:'✈️', k:'move', nm:'胡志明 SGN → 桃園 TPE',
+        sb:'22:20 抵達桃園（台灣時間）', nav:false
+      },
     ]
   },
 ];
 
 const INFO = {
   flights:[
-    {lbl:'去程', a:'桃園 TPE', b:'胡志明 SGN', t:'12/18（五）14:00 → 16:50', note:'起飛是台灣時間、抵達是越南時間'},
-    {lbl:'回程', a:'胡志明 SGN', b:'桃園 TPE', t:'12/22（二）18:00 → 22:20', note:'建議 15:00 前到新山一機場'},
+    {lbl:'去程', a:'桃園 TPE', b:'胡志明 SGN', t:'12/18（五）14:00 → 16:50', note:'12:00–12:30 桃園機場集合｜起飛是台灣時間、抵達是越南時間'},
+    {lbl:'回程', a:'胡志明 SGN', b:'桃園 TPE', t:'12/22（二）18:00 → 22:20', note:'15:00 飯店準時搭機場接送出發'},
   ],
-  /* 候選景點：還沒排進行程，點星星標記想去的 */
+  /* 出發前準備＆8人預約檢核：勾選存在自己手機裡 */
+  prep:[
+    {nm:'護照效期確認 ＋ 8 人申請越南電子簽證', sb:'護照效期需 6 個月以上；官方申請約 3–5 工作天，建議 12 月初前辦妥並印紙本備用', url:'https://evisa.gov.vn/', ul:'e-Visa 官網'},
+    {nm:'12/15 起：填寫新山一機場數位入境卡', sb:'抵達前 72 小時內填寫，填完把 QR Code 截圖存手機（有電子簽證也要填）', url:'https://prearrival.immigration.gov.vn/', ul:'數位入境卡'},
+    {nm:'預約 Day 1 19:30 晚餐 Bếp Cuốn Sài Gòn（8 人）', sb:'週五晚上熱門，建議提早致電或私訊訂位', tel:'+84 93 558 1589'},
+    {nm:'預約 Day 1 21:15 Miu Miu Spa 1 / 2 館（8 人）', sb:'官網預約時備註可拆 1/2 館（4+4）同時進行', url:'https://miumiuspa.com/', ul:'官網預約'},
+    {nm:'預約 Day 2 12:00 午餐 Bếp Mẹ Ỉn（8 人）', sb:'週六中午米其林名店座位不多，建議先訂位'},
+    {nm:'預約 Day 2 17:00 Serene Head Spa 純洗頭（8 人）', sb:'確認 8 位同時洗頭或分批，只選越式洗頭＋肩頸紓壓方案', url:'https://serenespa.vn/', ul:'官網預約'},
+    {nm:'確認 Day 2 19:00 Pizza 4P\'s 訂位（✅ 已預約）', sb:'Hai Bà Trưng 店 8 人席位，出發前再確認一次預約信'},
+    {nm:'預約 Day 4 21:15 Golden Lotus Spa（8 人）', sb:'飯店正對面（15 Thái Văn Lung），約 90 分鐘全身按摩；滿額備案為同街 32 號 Temple Leaf Spa'},
+    {nm:'Klook 票券 ①：Day 3 17:00 夜間雙層觀光巴士 × 8', sb:'確認已購票且選夜間導覽 17:00 場（16:30 前大劇院換票）', url:'https://www.klook.com/zh-TW/activity/87162', ul:'Klook #87162'},
+    {nm:'Klook 票券 ②：Day 4 17:00 Icon Saigon 夕陽遊船 × 8', sb:'核對憑證報到時間（16:00 開放、最晚 16:45 登船）與西貢港碼頭', url:'https://www.klook.com/zh-TW/activity/158197', ul:'Klook #158197'},
+    {nm:'Klook 票券 ③：Day 4 Landmark 81 Skyview × 8', sb:'確認涵蓋 12/21 晚間入場，當天先到 B1 櫃台換票'},
+    {nm:'確認去回程機場接送車型（8 人 ＋ 8 件行李）', sb:'去程 12/18 接機、回程 12/22 15:00 飯店出發'},
+    {nm:'下載 Grab 綁卡、準備 eSIM 與換匯現鈔', sb:'8 人跨區移動叫兩台 Grab 最方便；備台幣或美金現鈔到 Hưng Long 換越南盾'},
+  ],
+  /* 備選景點與伴手禮名單：有空檔或宵夜可插，點星星標記想去的 */
   wish:[
-    {nm:'濱城市場', vn:'Chợ Bến Thành', sb:'老市場、伴手禮、小吃', q:'Chợ Bến Thành'},
-    {nm:'西貢中央郵局', vn:'Bưu điện Trung tâm Sài Gòn', sb:'法式建築老郵局', q:'Bưu điện Trung tâm Sài Gòn'},
-    {nm:'統一宮', vn:'Dinh Độc Lập', sb:'南越總統府舊址', q:'Dinh Độc Lập'},
-    {nm:'戰爭遺跡博物館', vn:'Bảo tàng Chứng tích Chiến tranh', sb:'越戰歷史', q:'Bảo tàng Chứng tích Chiến tranh'},
-    {nm:'阮惠步行街', vn:'Phố đi bộ Nguyễn Huệ', sb:'市中心步行街，晚上很熱鬧', q:'Phố đi bộ Nguyễn Huệ'},
-    {nm:'咖啡公寓', vn:'42 Nguyễn Huệ', sb:'老公寓整棟都是咖啡廳和小店', q:'42 Nguyễn Huệ'},
-    {nm:'范五老背包客街', vn:'Phố Tây Bùi Viện', sb:'酒吧、夜生活', q:'Phố Tây Bùi Viện'},
-    {nm:'古芝地道', vn:'Địa đạo Củ Chi', sb:'在市區外，通常跟半日或一日團', q:'Địa đạo Củ Chi'},
+    {nm:'Temple Leaf Spa & Sauna', vn:'32 Thái Văn Lung', sb:'飯店旁邊走 1 分鐘、開到 23:30，Day 4 深夜全身按摩同街備案', q:'Temple Leaf Spa Sauna 32 Thái Văn Lung'},
+    {nm:'新定教堂（粉紅教堂）', vn:'Nhà thờ Tân Định · 289 Hai Bà Trưng', sb:'就在 Day 3 早餐對面；週日 10:30–16:30 午休、週一公休，對面 Cộng Cà Phê 二樓可拍全景', q:'Tan Dinh Church 289 Hai Bà Trưng'},
+    {nm:'Maison Marou Saigon', vn:'167-169 Calmette', sb:'越南精品手工巧克力伴手禮與甜點咖啡廳', q:'Maison Marou Saigon'},
+    {nm:'統一宮', vn:'Dinh Độc Lập', sb:'市中心南越總統府舊址（售票 08:00–15:30），有空檔可插', q:'Independence Palace Ho Chi Minh'},
+    {nm:'戰爭遺跡博物館', vn:'Bảo tàng Chứng tích Chiến tranh', sb:'市中心越戰歷史展館（07:30–17:30），距統一宮步行 8 分鐘', q:'War Remnants Museum Ho Chi Minh'},
+    {nm:'范五老背包客街', vn:'Phố Tây Bùi Viện', sb:'酒吧、夜生活，晚上想續攤可以來', q:'Phố Tây Bùi Viện'},
   ],
 };
 
 /* ================= 工具 ================= */
-const KEY='saigon2026', WKEY='saigon2026-wish', RKEY='saigon2026-rate', TZ='Asia/Ho_Chi_Minh';
+const KEY='saigon2026', WKEY='saigon2026-wish', PKEY='saigon2026-prep', RKEY='saigon2026-rate', TZ='Asia/Ho_Chi_Minh';
 const load=(k,d)=>{ try{ return JSON.parse(localStorage.getItem(k)||'null')||d }catch(e){ return d } };
 const store=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)) }catch(e){} };
-let DONE=load(KEY,{}), WISH=load(WKEY,{});
+let DONE=load(KEY,{}), WISH=load(WKEY,{}), PREP=load(PKEY,{});
 function save(){ store(KEY,DONE) }
+function keepScroll(fn){ const y=window.scrollY; fn(); render(); window.scrollTo(0,y) }
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mapURL=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
@@ -389,6 +625,8 @@ function startMin(t){
 }
 function todayIdx(){ const d=localNow().date; return TRIP.findIndex(x=>x.date===d) }
 function hotelAt(day,min){ let h=null; (day.stay||[]).forEach(([k,from])=>{ if(min>=from) h=k }); return h }
+const prepDone=()=>INFO.prep.filter((_,j)=>PREP[j]).length;
+const beforeTrip=()=>todayIdx()<0 && dayDiff(localNow().date,TRIP[0].date)>0;
 
 /* 現在進行中 / 下一站：以時間為準，已勾選的會自動往下推 */
 function progress(i,min){
@@ -424,6 +662,7 @@ function countdown(){
 
 /* ================= 按鈕 ================= */
 function pillMap(q,label,big){ return '<a class="pill map'+(big?' big':'')+'" target="_blank" rel="noopener" href="'+mapURL(q)+'">'+PIN+esc(label||'地圖')+'</a>' }
+function pillMapUrl(url,label,big){ return '<a class="pill map'+(big?' big':'')+'" target="_blank" rel="noopener" href="'+esc(url)+'">'+PIN+esc(label||'地圖')+'</a>' }
 function pillGo(q,mode,label,big){ return '<a class="pill go'+(big?' big':'')+'" target="_blank" rel="noopener" href="'+dirURL(q,mode)+'">'+GO+esc(label||'導航')+'</a>' }
 function pillTel(tel,big){ return '<a class="pill tel'+(big?' big':'')+'" href="tel:'+tel.replace(/[^0-9+]/g,'')+'">'+PHONE+esc(tel)+'</a>' }
 function pillWeb(url,label,big){ return '<a class="pill web'+(big?' big':'')+'" target="_blank" rel="noopener" href="'+esc(url)+'">'+LINK+esc(label)+'</a>' }
@@ -434,7 +673,9 @@ function itemActs(it,big){
   let a='';
   const dest=it.nav===false?null:(it.to||it.q);
   if(dest) a+=pillGo(dest,it.mode,it.tl?'導航到 '+it.tl:'導航',big);
-  if(it.q) a+=pillMap(it.q,it.ql,big);
+  if(it.mapUrl) a+=pillMapUrl(it.mapUrl,it.ql,big);
+  else if(it.q) a+=pillMap(it.q,it.ql,big);
+  if(it.addr) a+=pillCopy(it.addr,'複製地址',big);
   if(it.stay) a+=pillDrv(it.stay,big);
   if(it.url) a+=pillWeb(it.url,it.ul||'網站',big);
   if(it.tel) a+=pillTel(it.tel,big);
@@ -456,10 +697,17 @@ function renderNav(){
     nav.appendChild(b);
   });
   const b=document.createElement('button');
-  b.innerHTML='<b>INFO</b><small>住宿・工具</small>';
+  b.innerHTML='<b>INFO</b><small>準備・工具</small>';
   b.setAttribute('aria-selected', CUR===TRIP.length?'true':'false');
   b.onclick=()=>go(TRIP.length);
   nav.appendChild(b);
+}
+
+function renderPrepCard(){
+  const n=prepDone(), all=INFO.prep.length;
+  return '<div class="panel"><div class="head"><h2><small>出發前</small>準備＆8人預約清單</h2><span class="cnt"><b>'+n+'</b> / '+all+' 完成</span></div>'+
+    '<div class="prepcard"><div class="bar"><i style="width:'+Math.round(n/all*100)+'%"></i></div>'+
+    '<button class="pill terra" data-goinfo="prep">'+(n===all?'都準備好了 ✓':'看還有什麼要辦')+'</button></div></div>';
 }
 
 function renderToday(i,now,pr){
@@ -475,6 +723,8 @@ function renderToday(i,now,pr){
     h+='<div class="nx"><div class="k">下一站 NEXT</div>'+
        (n.t?'<div class="t">'+esc(n.t)+'</div>':'')+
        '<div class="nm">'+esc(n.nm)+'</div>'+
+       (n.warn?'<div class="warn">'+esc(n.warn)+'</div>':'')+
+       (n.ok?'<div class="okb">'+esc(n.ok)+'</div>':'')+
        (n.sb?'<div class="sb">'+esc(n.sb)+'</div>':'')+
        '<div class="acts">'+itemActs(n,true)+'</div></div>';
   }else{
@@ -492,13 +742,14 @@ function renderDay(i){
   const pr=isToday?progress(i,now.min):{cur:-1,next:-1};
   const total=day.items.length, done=day.items.filter((_,j)=>DONE[i+'-'+j]).length;
   let h=isToday?renderToday(i,now,pr):'';
+  if(beforeTrip() && i===0) h+=renderPrepCard();
   h+='<div class="panel"><div class="head"><h2><small>'+day.d+'（'+day.w+'）</small>'+esc(day.title)+'</h2>'+
      '<span class="cnt">'+(total?'<b>'+done+'</b> / '+total+' 完成':'待安排')+'</span></div>';
   if(!total){
     const wished=INFO.wish.filter((_,j)=>WISH[j]).length;
     return h+'<div class="empty-day"><div class="e1">🛵</div><div class="e2">這天還沒有安排</div>'+
        '<div class="e3">先看看「口袋名單」，點星星標記想去的地方'+(wished?'（已標記 '+wished+' 個）':'')+'。</div>'+
-       '<div class="acts"><button class="pill map" data-goinfo>☆ 看口袋名單</button></div></div></div>';
+       '<div class="acts"><button class="pill map" data-goinfo="wishlist">☆ 看口袋名單</button></div></div></div>';
   }
   h+='<div class="list">';
   day.items.forEach((it,j)=>{
@@ -512,6 +763,8 @@ function renderDay(i){
        '<div class="c">'+
          '<div class="t'+(it.t||tag?'':' none')+'">'+(it.t?esc(it.t):'')+tag+'</div>'+
          '<div class="nm">'+esc(it.nm)+'</div>'+
+         (it.warn?'<div class="warn">'+esc(it.warn)+'</div>':'')+
+         (it.ok?'<div class="okb">'+esc(it.ok)+'</div>':'')+
          (it.sb?'<div class="sb">'+esc(it.sb)+'</div>':'')+
          (acts?'<div class="acts">'+acts+'</div>':'')+
        '</div></div>';
@@ -521,7 +774,19 @@ function renderDay(i){
 }
 
 function renderInfo(){
-  let h='<div class="panel"><div class="head"><h2>住宿</h2><span class="cnt">4 晚</span></div>';
+  const n=prepDone();
+  let h='<div class="panel" id="prep"><div class="head"><h2>出發前準備＆8人預約清單</h2><span class="cnt"><b>'+n+'</b> / '+INFO.prep.length+' 完成</span></div>';
+  INFO.prep.forEach((p,j)=>{
+    const on=PREP[j]?'1':'0';
+    const pa=(p.url?pillWeb(p.url,p.ul):'')+(p.tel?pillTel(p.tel):'');
+    h+='<div class="it pr" data-on="'+on+'" data-pid="'+j+'">'+
+       '<div class="box" role="checkbox" aria-checked="'+(on==='1')+'" tabindex="0" aria-label="標記完成">'+CHECK+'</div>'+
+       '<div class="c"><div class="nm">'+esc(p.nm)+'</div><div class="sb">'+esc(p.sb)+'</div>'+
+       (pa?'<div class="acts">'+pa+'</div>':'')+'</div></div>';
+  });
+  h+='</div>';
+
+  h+='<div class="panel"><div class="head"><h2>住宿</h2><span class="cnt">4 晚</span></div>';
   Object.keys(HOTELS).forEach(k=>{
     const s=HOTELS[k];
     h+='<div class="kv"><div class="k">飯店</div><div class="v"><b>'+esc(s.nm)+'</b><em>'+esc(s.d)+'</em>'+
@@ -547,8 +812,8 @@ function renderInfo(){
   h+='</div>';
 
   const wished=INFO.wish.filter((_,j)=>WISH[j]).length;
-  h+='<div class="panel" id="wishlist"><div class="head"><h2>口袋名單</h2><span class="cnt">★ '+wished+' / '+INFO.wish.length+' 想去</span></div>'+
-     '<div class="note" style="padding-bottom:4px">還沒排進行程的候選地點，點 ☆ 標記想去的，決定好再告訴我排進哪一天。</div>';
+  h+='<div class="panel" id="wishlist"><div class="head"><h2>備選口袋名單</h2><span class="cnt">★ '+wished+' / '+INFO.wish.length+' 想去</span></div>'+
+     '<div class="note" style="padding-bottom:4px">有空檔、臨時改行程或想買伴手禮時的備案，點 ☆ 標記想去的。</div>';
   INFO.wish.forEach((w,j)=>{
     h+='<div class="wish" data-on="'+(WISH[j]?'1':'0')+'"><button class="star" data-wish="'+j+'" aria-label="標記想去">'+(WISH[j]?'★':'☆')+'</button>'+
        '<div><div class="nm">'+esc(w.nm)+'</div><div class="vn">'+esc(w.vn)+'</div><div class="sb">'+esc(w.sb)+'</div>'+
@@ -565,13 +830,13 @@ function renderInfo(){
 
   h+='<div class="panel"><div class="head"><h2>備忘</h2></div><div class="note">'+
      '<p><b>簽證：</b>台灣護照去越南要簽證，出發前在官方網站 <a href="https://evisa.gov.vn/" target="_blank" rel="noopener">evisa.gov.vn</a> 申請電子簽證（約 3–5 個工作天），小心收額外費用的代辦網站。護照效期要 6 個月以上。</p>'+
-     '<p><b>數位入境卡：</b>2026/4/15 起新山一機場入境要填，抵達前 72 小時內在 <a href="https://prearrival.immigration.gov.vn/" target="_blank" rel="noopener">prearrival.immigration.gov.vn</a> 填好，QR Code 截圖存手機（有電子簽證也要填）。</p>'+
+     '<p><b>數位入境卡：</b>新山一機場入境需填，抵達前 72 小時內（12/15 起）在 <a href="https://prearrival.immigration.gov.vn/" target="_blank" rel="noopener">prearrival.immigration.gov.vn</a> 填好，QR Code 截圖存手機（有電子簽證也要填）。</p>'+
      '<p><b>越南盾：</b>面額很大，2 萬和 50 萬的鈔票都是藍色、很像，付錢前看清楚零的數量。上面的換算可以打「50k」。</p>'+
-     '<p><b>叫車：</b>用 Grab 最方便。飯店的「複製地址」可以直接貼到 Grab 目的地；遇到司機看不懂，就打開「給司機看」。</p>'+
+     '<p><b>8 人叫車：</b>用 Grab 最方便，跨區移動建議叫兩台 4 人座（或一台 7 人座＋一台 4 人座）。每個行程卡片的「複製地址」可直接貼到 Grab 目的地；司機看不懂就開「給司機看」。</p>'+
      '<p><b>時差：</b>越南比台灣慢 1 小時，頁面上的「現在／下一站」都以越南時間計算。</p>'+
      '<p><b>加到主畫面：</b>iPhone 用 Safari → 分享 → 加入主畫面；Android 用 Chrome → 選單 → 加到主畫面。加了之後<b>沒網路也能打開行程</b>（導航、地圖、匯率仍需要網路）。</p>'+
-     '<p><b>完成勾選和口袋名單</b>只存在自己的手機裡，不會同步給其他人。</p>'+
-     '</div><div class="note" style="padding-top:0"><button class="btn" onclick="resetDone()">清除所有勾選</button></div></div>';
+     '<p><b>完成勾選、準備清單和口袋名單</b>只存在自己的手機裡，不會同步給其他人。</p>'+
+     '</div><div class="note" style="padding-top:0"><button class="btn" onclick="resetDone()">清除行程勾選</button></div></div>';
   return h;
 }
 
@@ -697,23 +962,32 @@ function go(i){
   }
 }
 
-function resetDone(){ if(confirm('要清除所有勾選嗎？')){ DONE={}; save(); render() } }
+function resetDone(){ if(confirm('要清除行程的完成勾選嗎？（準備清單和口袋名單不會清掉）')){ DONE={}; save(); render() } }
 
 document.addEventListener('click',e=>{
   const box=e.target.closest('.box');
   if(box){
-    const id=box.closest('.it').dataset.id;
-    if(DONE[id]) delete DONE[id]; else DONE[id]=1;
-    save(); render(); return;
+    const row=box.closest('.it');
+    if(row.dataset.pid!==undefined){
+      const j=row.dataset.pid;
+      keepScroll(()=>{ if(PREP[j]) delete PREP[j]; else PREP[j]=1; store(PKEY,PREP) });
+      if(prepDone()===INFO.prep.length) toast('行前準備全部完成，出發！');
+      return;
+    }
+    const id=row.dataset.id;
+    keepScroll(()=>{ if(DONE[id]) delete DONE[id]; else DONE[id]=1; save() });
+    return;
   }
   const w=e.target.closest('[data-wish]');
   if(w){
-    const j=w.dataset.wish; if(WISH[j]) delete WISH[j]; else WISH[j]=1;
-    store(WKEY,WISH); const y=window.scrollY; render(); window.scrollTo(0,y); return;
+    const j=w.dataset.wish;
+    keepScroll(()=>{ if(WISH[j]) delete WISH[j]; else WISH[j]=1; store(WKEY,WISH) });
+    return;
   }
-  if(e.target.closest('[data-goinfo]')){
+  const gi=e.target.closest('[data-goinfo]');
+  if(gi){
     go(TRIP.length);
-    const el=document.getElementById('wishlist'); if(el) el.scrollIntoView({block:'start'});
+    const el=document.getElementById(gi.dataset.goinfo||'wishlist'); if(el) el.scrollIntoView({block:'start'});
     return;
   }
   const cp=e.target.closest('[data-copy]'); if(cp){ copyText(cp.dataset.copy); return }
@@ -744,7 +1018,11 @@ document.addEventListener('keydown',e=>{
 RATE=load(RKEY,null);
 (function(){ const i=todayIdx(); if(i>=0) CUR=i })();
 countdown(); render();
-setInterval(()=>{ countdown(); if(CUR===todayIdx() && !sheetOpen()) render() },30000);
+setInterval(()=>{
+  countdown();
+  const a=document.activeElement;
+  if(CUR===todayIdx() && !sheetOpen() && !(a && a.tagName==='INPUT')) render();
+},30000);
 
 /* 離線快取 */
 if(typeof navigator!=='undefined' && 'serviceWorker' in navigator && location.protocol==='https:'){
