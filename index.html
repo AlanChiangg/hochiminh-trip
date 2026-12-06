@@ -360,6 +360,13 @@ const GUIDES = {
   },
 };
 
+/* 給司機看用：行程中的店家（越文地址，Google 地圖 2026/12/6 查證） */
+const PLACES = {
+  momo:{ nm:'MoMo Spa Massage & Nails Premium', addr:'14A Ngô Văn Năm, Phường Sài Gòn (Bến Nghé, Quận 1 cũ), TP. Hồ Chí Minh', tel:'+84 973 645 552', q:'MoMo Spa Massage & Nails Premium 14A Ngô Văn Năm' },
+  emsoul:{ nm:'ÊM SOUL SPA', addr:'212C Trần Hưng Đạo, Phường Cầu Ông Lãnh (Quận 1 cũ), TP. Hồ Chí Minh', tel:'+84 395 740 758', q:'ÊM SOUL SPA 212C Trần Hưng Đạo' },
+  serene:{ nm:'Serene Head Spa & Massage', addr:'54 Đông Du, Phường Sài Gòn (Bến Nghé, Quận 1 cũ), TP. Hồ Chí Minh', tel:'+84 818 183 368', q:'Serene Head Spa & Massage 54 Đông Du' },
+};
+
 const TRIP = [
   {
     date:'2026-12-18', d:'12/18', w:'五', title:'抵達・換錢・合菜・按摩', stay:[['sil',1010]],
@@ -388,24 +395,23 @@ const TRIP = [
         t:'19:30', ic:'🍽️', k:'food', nm:'晚餐：Bếp Cuốn Sài Gòn',
         warn:'⚠️ 8 人需先訂位・最後點餐 21:00',
         sb:'越式合菜、春捲與越式煎餅（營業 10:30–22:00）｜換完錢直接叫兩台 Grab 過去',
-        nxt:'🚕 Grab 約 10–12 分 → Miu Miu Spa',
+        nxt:'🚕 Grab 約 10–12 分 → MoMo Spa（21:10 前出發）',
         q:'Bếp Cuốn Sài Gòn 76 Võ Văn Tần',
         addr:'76 Võ Văn Tần, Phường 6, Quận 3, TP. Hồ Chí Minh',
         tel:'+84 93 558 1589', mode:'driving'
       },
       {
-        t:'21:15', ic:'💆', k:'spot', nm:'全身按摩：Miu Miu Spa 1 / 2 館',
-        warn:'⚠️ 8 人需官網預約（備註可拆 1/2 館 4+4）',
-        sb:'週五營業至 23:00（最後預約 22:00）｜全身紓壓按摩，按完超快就能回房休息',
-        nxt:'🚶 按完步行約 3 分 → 回飯店',
-        q:'Miu Miu Spa 1 04 Chu Mạnh Trinh',
-        addr:'04 Chu Mạnh Trinh, Bến Nghé, Quận 1, TP. Hồ Chí Minh',
-        url:'https://miumiuspa.com/', ul:'官網預約', mode:'walking'
+        t:'21:30', ic:'💆', k:'spot', nm:'按摩：MoMo Spa Massage & Nails Premium',
+        ok:'✅ 已 IG 預約 7 人 21:30',
+        sb:'營業 10:00–01:00｜離飯店很近，按完直接走回去休息',
+        nxt:'🚶 按完步行約 5 分 → 回飯店',
+        q:PLACES.momo.q, mapUrl:'https://maps.app.goo.gl/TS5NhDsu3VTFWGkM8',
+        addr:PLACES.momo.addr, drv:'momo', tel:PLACES.momo.tel, mode:'driving'
       },
     ]
   },
   {
-    date:'2026-12-19', d:'12/19', w:'六', title:'市中心散步・4P\'s・洗頭', stay:[['sil',0]],
+    date:'2026-12-19', d:'12/19', w:'六', title:'市中心散步・4P\'s・按摩', stay:[['sil',0]],
     items:[
       {
         t:'09:30', ic:'☕', k:'food', nm:'早餐：Little HaNoi Egg Coffee',
@@ -443,19 +449,18 @@ const TRIP = [
       {
         t:'19:00', ic:'🍕', k:'food', nm:'晚餐：Pizza 4P\'s Hai Bà Trưng',
         ok:'✅ 已預約 19:00',
-        sb:'營業 10:00–23:00｜必點布拉塔起司帕瑪火腿披薩、螃蟹奶油義大利麵｜8 人用餐抓到約 20:40 叫車去洗頭',
-        nxt:'🚕 Grab 約 10–15 分 → Serene Head Spa',
+        sb:'營業 10:00–23:00｜必點布拉塔起司帕瑪火腿披薩、螃蟹奶油義大利麵｜8 人用餐抓到約 20:40 叫車去按摩',
+        nxt:'🚕 Grab 約 10–15 分 → Êm Soul Spa（20:40 出發）',
         q:"Pizza 4P's 151B Hai Bà Trưng",
         addr:'151B Hai Bà Trưng, Phường 6, Quận 3, TP. Hồ Chí Minh', mode:'driving'
       },
       {
-        t:'21:00', ic:'💆', k:'spot', nm:'純越式洗頭：Serene Head Spa',
-        warn:'⚠️ 8 人需先預約・今日只做洗頭＋肩頸紓壓',
-        sb:'營業至 22:30–23:00｜選 60–70 分鐘方案最充裕（若選 90 分鐘預約時順便確認結束時間）；洗完香噴噴直接走回飯店睡覺！',
-        nxt:'🚶 洗完步行約 5 分 → 回飯店',
-        q:'Serene Spa Saigon 54 Đông Du',
-        addr:'54 Đông Du, Bến Nghé, Quận 1, TP. Hồ Chí Minh',
-        url:'https://serenespa.vn/', ul:'官網預約', mode:'driving'
+        t:'21:00', ic:'💆', k:'spot', nm:'按摩：Êm Soul Spa',
+        ok:'✅ 已 IG 預約 7 人 21:00',
+        sb:'Google 地圖營業時間寫 10:00–22:00，療程較長的話跟店家確認結束時間｜在 Trần Hưng Đạo 路上，不在飯店附近',
+        nxt:'🚕 按完 Grab 約 10–15 分 → 回飯店',
+        q:PLACES.emsoul.q, mapUrl:'https://maps.app.goo.gl/P5YVxbcCcMEPi2Ah8',
+        addr:PLACES.emsoul.addr, drv:'emsoul', tel:PLACES.emsoul.tel, mode:'driving'
       },
     ]
   },
@@ -532,7 +537,7 @@ const TRIP = [
       },
       {
         alt:'備案 ②', ic:'🍹', k:'food', nm:'酒吧備案：Layla - Eatery & Bar',
-        sb:'氣氛熱鬧適合 8 人聚會的綠意餐酒館（週日 13:00–01:00）｜就在 Day 2 洗頭 Serene 斜對面',
+        sb:'氣氛熱鬧適合 8 人聚會的綠意餐酒館（週日 13:00–01:00）｜就在 Day 4 洗頭 Serene 斜對面',
         nxt:'🚕 離 STIR 約 5 分｜喝完步行約 5 分直接回飯店',
         q:'Layla - Eatery & Bar 63 Đông Du',
         addr:'2nd Floor, 63 Đông Du, Bến Nghé, Quận 1, TP. Hồ Chí Minh',
@@ -541,7 +546,7 @@ const TRIP = [
     ]
   },
   {
-    date:'2026-12-21', d:'12/21', w:'一', title:'小吃・遊船・地標81・按摩', stay:[['sil',0]],
+    date:'2026-12-21', d:'12/21', w:'一', title:'小吃・遊船・地標81・洗頭', stay:[['sil',0]],
     items:[
       {
         t:'09:00', ic:'🥩', k:'food', nm:'早餐：Bò Né Bà Nũi（鐵板牛排）',
@@ -589,17 +594,17 @@ const TRIP = [
         t:'18:30', ic:'🌃', k:'spot', nm:'Landmark 81 Skyview 夜景 ＋ 商場晚餐',
         warn:'⚠️ 先至 B1 櫃台換票・最晚 20:30 入場',
         sb:'開放 10:00–22:00｜看完 360 度高空夜景後約 19:45 在商場吃晚餐',
-        nxt:'🚕 Grab 約 15–20 分 → Golden Lotus Spa（20:45 出發）',
+        nxt:'🚕 Grab 約 15–20 分 → Serene Head Spa（20:50 前出發）',
         q:'Landmark 81 Skyview 720A Điện Biên Phủ',
         addr:'720A Điện Biên Phủ, Phường 22, Bình Thạnh, TP. Hồ Chí Minh', mode:'driving'
       },
       {
-        t:'21:15', ic:'💆', k:'spot', nm:'全身按摩：Golden Lotus Spa（飯店正對面）',
-        warn:'⚠️ 8 人需先預約・90 分療程最後預約 21:30',
-        sb:'隔兩天再按 90 分鐘全身紓壓！營業 09:00–23:00｜同街備案：Temple Leaf Spa（32 號，開到 23:30）',
-        nxt:'🚶 過馬路步行 1 分 → 回飯店',
-        q:'Golden Lotus Spa 15 Thái Văn Lung',
-        addr:'15 Thái Văn Lung, Bến Nghé, Quận 1, TP. Hồ Chí Minh', mode:'driving'
+        t:'21:15', ic:'💆', k:'spot', nm:'越式洗頭＋按摩：Serene Head Spa',
+        warn:'⚠️ 7 人 21:15 還沒預約',
+        sb:'營業 09:30–23:00｜洗完步行回飯店',
+        nxt:'🚶 洗完步行約 5 分 → 回飯店',
+        q:PLACES.serene.q, mapUrl:'https://maps.app.goo.gl/Sj5xd4WxKw4NQ7XJ8',
+        addr:PLACES.serene.addr, drv:'serene', tel:PLACES.serene.tel, mode:'driving'
       },
     ]
   },
@@ -649,12 +654,12 @@ const INFO = {
     {nm:'護照效期確認 ＋ 8 人申請越南電子簽證', sb:'護照效期需 6 個月以上；官方申請約 3–5 工作天，建議 12 月初前辦妥並印紙本備用', url:'https://evisa.gov.vn/', ul:'e-Visa 官網'},
     {nm:'12/15 起：填寫新山一機場數位入境卡', sb:'抵達前 72 小時內填寫，填完把 QR Code 截圖存手機（有電子簽證也要填）', url:'https://prearrival.immigration.gov.vn/', ul:'數位入境卡'},
     {nm:'預約 Day 1 19:30 晚餐 Bếp Cuốn Sài Gòn（8 人）', sb:'週五晚上熱門，建議提早致電或私訊訂位', tel:'+84 93 558 1589'},
-    {nm:'預約 Day 1 21:15 Miu Miu Spa 1 / 2 館（8 人）', sb:'官網預約時備註可拆 1/2 館（4+4）同時進行', url:'https://miumiuspa.com/', ul:'官網預約'},
+    {nm:'Day 1 21:30 MoMo Spa（7 人，✅ 已 IG 預約）', sb:'出發前再看一次 IG 訊息確認', tel:'+84 973 645 552'},
     {nm:'預約 Day 2 12:00 午餐 Bếp Mẹ Ỉn（8 人）', sb:'週六中午米其林名店座位不多，建議先訂位'},
     {nm:'確認 Day 2 19:00 Pizza 4P\'s 訂位（✅ 已預約）', sb:'Hai Bà Trưng 店 8 人席位，出發前再確認一次預約信'},
-    {nm:'預約 Day 2 21:00 Serene Head Spa 純洗頭（8 人）', sb:'晚餐後過去，選 60–70 分鐘越式洗頭＋肩頸紓壓最充裕（若選 90 分鐘順便確認最晚結束時間）', url:'https://serenespa.vn/', ul:'官網預約'},
+    {nm:'Day 2 21:00 Êm Soul Spa（7 人，✅ 已 IG 預約）', sb:'Google 地圖寫 22:00 打烊，確認療程結束時間', tel:'+84 395 740 758'},
     {nm:'預約 Day 3 19:45 酒吧 STIR（8 人）', sb:'亞洲 50 大調酒吧座位有限，務必提早 IG/FB 私訊或致電預約', tel:'+84 788 333 136'},
-    {nm:'預約 Day 4 21:15 Golden Lotus Spa（8 人）', sb:'飯店正對面（15 Thái Văn Lung），約 90 分鐘全身按摩；滿額備案為同街 32 號 Temple Leaf Spa'},
+    {nm:'預約 Day 4 21:15 Serene Head Spa（7 人）', sb:'官網或 WhatsApp 預約，54 Đông Du', url:'https://serenespa.vn/', ul:'官網預約', tel:'+84 818 183 368'},
     {nm:'Klook 票券 ①：Day 3 17:00 夜間雙層觀光巴士 × 8', sb:'確認已購票且選夜間導覽 17:00 場（16:30 前大劇院換票）', url:'https://www.klook.com/zh-TW/activity/87162', ul:'Klook #87162'},
     {nm:'Klook 票券 ②：Day 4 17:00 Icon Saigon 夕陽遊船 × 8', sb:'核對憑證報到時間（16:00 開放、最晚 16:45 登船）與西貢港碼頭', url:'https://www.klook.com/zh-TW/activity/158197', ul:'Klook #158197'},
     {nm:'Klook 票券 ③：Day 4 Landmark 81 Skyview × 8', sb:'確認涵蓋 12/21 晚間入場，當天先到 B1 櫃台換票'},
@@ -663,7 +668,7 @@ const INFO = {
   ],
   /* 備選景點與伴手禮名單：有空檔或宵夜可插，點星星標記想去的 */
   wish:[
-    {nm:'Temple Leaf Spa & Sauna', vn:'32 Thái Văn Lung', sb:'飯店旁邊走 1 分鐘、開到 23:30，Day 4 深夜全身按摩同街備案', q:'Temple Leaf Spa Sauna 32 Thái Văn Lung'},
+    {nm:'Temple Leaf Spa & Sauna', vn:'32 Thái Văn Lung', sb:'飯店旁邊走 1 分鐘、開到 23:30，按摩滿額時的備案', q:'Temple Leaf Spa Sauna 32 Thái Văn Lung'},
     {nm:'新定教堂（粉紅教堂）', vn:'Nhà thờ Tân Định · 289 Hai Bà Trưng', sb:'就在 Day 3 早餐對面；週日 10:30–16:30 午休、週一公休，對面 Cộng Cà Phê 二樓可拍全景', q:'Tan Dinh Church 289 Hai Bà Trưng'},
     {nm:'Maison Marou Saigon', vn:'167-169 Calmette', sb:'越南精品手工巧克力伴手禮與甜點咖啡廳', q:'Maison Marou Saigon'},
     {nm:'統一宮', vn:'Dinh Độc Lập', sb:'市中心南越總統府舊址（售票 08:00–15:30），有空檔可插', q:'Independence Palace Ho Chi Minh'},
@@ -762,6 +767,7 @@ function itemActs(it,big){
   else if(it.q) a+=pillMap(it.q,it.ql,big);
   if(it.addr) a+=pillCopy(it.addr,'複製地址',big);
   if(it.stay) a+=pillDrv(it.stay,big);
+  if(it.drv) a+=pillDrv(it.drv,big);
   if(it.url) a+=pillWeb(it.url,it.ul||'網站',big);
   if(it.tel) a+=pillTel(it.tel,big);
   return a;
@@ -985,7 +991,7 @@ async function fetchRate(){
 
 /* ================= 彈出卡片、複製 ================= */
 function driverHTML(key){
-  const H=HOTELS[key];
+  const H=HOTELS[key]||PLACES[key];
   return '<div class="drv"><div class="lbl">Gửi tài xế · 請給司機看</div>'+
          '<div class="big-nm">'+esc(H.nm)+'</div>'+
          '<div class="addr">'+esc(H.addr)+'</div>'+
