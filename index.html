@@ -299,6 +299,86 @@
     .it .ic{width:36px;height:36px;font-size:18px}
     .kv{grid-template-columns:1fr;gap:4px}
   }
+
+  /* ================= v14 改版：花磚、襯線標題、字級、時間軸 ================= */
+  :root{
+    --serif:"Songti TC","Noto Serif TC","Noto Serif CJK TC","Source Han Serif TC","Hiragino Mincho ProN",Georgia,serif;
+    --num:"Didot","Bodoni 72",Georgia,"Noto Serif CJK TC",serif;
+    --jade-deep:#174F41;
+    --cream:#F3E3B9;
+    --tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%23F3E3B9'/%3E%3Cpath d='M0 0H8A8 8 0 0 1 0 8Z M28 0V8A8 8 0 0 1 20 0Z M28 28H20A8 8 0 0 1 28 20Z M0 28V20A8 8 0 0 1 8 28Z' fill='%23C04A2B'/%3E%3Cpath d='M14 4 24 14 14 24 4 14Z' fill='%231E6A56'/%3E%3Cpath d='M14 8.5 19.5 14 14 19.5 8.5 14Z' fill='%23F3E3B9'/%3E%3Ccircle cx='14' cy='14' r='2.6' fill='%23C9921F'/%3E%3C/svg%3E");
+  }
+  .tiles{height:18px;margin:0 -16px;background:var(--tile) 0 0/18px 18px repeat-x;border-bottom:2px solid var(--jade);box-shadow:0 1px 0 var(--cream)}
+  header{padding-top:0}
+  .eyebrow{margin-top:18px;font-family:var(--sans);font-size:12px;letter-spacing:.08em}
+  .eyebrow b{letter-spacing:.12em}
+  .hero{border-top:0;margin-top:12px;background:linear-gradient(180deg,rgba(243,227,185,.55),rgba(243,227,185,.18));border:1px solid rgba(201,146,31,.28);border-radius:14px;padding:4px 14px 8px}
+  .lbl{font-family:var(--sans);font-size:12px;letter-spacing:.06em}
+  .title{font-family:var(--serif);font-weight:900;color:var(--jade-deep);letter-spacing:.02em}
+  .title small{font-family:var(--sans);font-size:12.5px;letter-spacing:.02em;line-height:1.45}
+  .n{font-family:var(--num);font-weight:700;letter-spacing:-.02em}
+  .n span{font-family:var(--sans)}
+  .sub{font-family:var(--sans);font-size:12.5px;letter-spacing:.02em;line-height:1.6}
+  nav{border-bottom:0;box-shadow:0 1px 0 var(--rule)}
+  nav button{font-family:var(--sans);padding:10px 2px 9px;border-bottom-width:3px}
+  nav button b{font-family:var(--num);font-size:15px;letter-spacing:.04em;font-weight:700}
+  nav button small{font-size:12px;letter-spacing:0;margin-top:1px}
+  nav button[aria-selected="true"]{color:var(--jade-deep);border-bottom-color:var(--terra)}
+  .panel{border-radius:14px;border-color:rgba(220,213,196,.9)}
+  .panel > .head{padding:13px 15px}
+  .panel > .head h2{font-family:var(--serif);font-size:17px;font-weight:900;letter-spacing:.01em;color:var(--jade-deep);line-height:1.35}
+  .panel > .head h2 small{font-family:var(--sans);font-size:12px;letter-spacing:.02em;font-weight:500;display:block;margin:0 0 2px}
+  .panel > .head .cnt{font-family:var(--sans);font-size:12px;letter-spacing:.02em}
+  .today .nowrow{font-size:14px}
+  .today .nowrow .k,.today .nx .k{font-family:var(--sans);font-size:12px;letter-spacing:.06em}
+  .today .nowrow .v span,.today .nx .t{font-size:13px}
+  .today .nx .nm{font-family:var(--serif);font-weight:900;font-size:20px}
+  .today .nx .sb{font-size:13.5px}
+  .it .t{font-size:13px;letter-spacing:.04em}
+  .tag{font-family:var(--sans);font-size:11px;letter-spacing:.06em}
+  .it .nm{font-size:16px}
+  .it .vn{font-size:12.5px}
+  .it .sb{font-size:13.5px;line-height:1.55}
+  .it[data-ij]{cursor:pointer}
+  .it[data-ij]:active{background:var(--ink-soft)}
+  .warn,.okb{font-size:12.5px}
+  .pill{font-family:var(--sans);font-size:13px;letter-spacing:.01em;min-height:36px}
+  .pill.tel{font-family:var(--mono);font-size:12.5px}
+  .pill.more{border-color:var(--rule);color:var(--muted)}
+  .big{font-size:14px}
+  .kv .k{font-family:var(--sans);font-size:12px;letter-spacing:.04em}
+  .btn{font-family:var(--sans);font-size:12.5px;letter-spacing:.02em;border-radius:8px}
+  .conv .hint,.conv .ref span{font-size:12px}
+  .conv .rate{font-family:var(--sans);font-size:12.5px}
+  .note{font-size:13px}
+  .wish .sb{font-size:13px}
+  footer{font-family:var(--sans);font-size:12px;letter-spacing:.04em;text-transform:none;padding-top:14px}
+  footer::before{content:"";display:block;height:12px;margin:0 auto 14px;max-width:216px;background:var(--tile) 0 0/12px 12px repeat-x;opacity:.75;border-radius:2px}
+
+  /* 移動時間：兩站之間的時間軸連接線 */
+  .it:has(+ .legrow){border-bottom:0;padding-bottom:6px}
+  .legrow{position:relative;display:flex;align-items:center;min-height:36px;padding:2px 15px 10px 90px;font-size:12.5px;color:var(--muted);line-height:1.45;border-bottom:1px solid var(--line)}
+  .legrow:last-child{border-bottom:0}
+  .legrow::before{content:"";position:absolute;left:70px;top:-4px;bottom:0;border-left:2px dotted rgba(30,106,86,.45)}
+  .legrow .lg-ic{position:absolute;left:60px;top:50%;margin-top:-17px;width:22px;height:22px;border-radius:50%;background:var(--panel);border:1px solid var(--rule);display:grid;place-items:center;font-size:12px;line-height:1}
+  .it.now + .legrow{background:var(--terra-soft);box-shadow:inset 3px 0 var(--terra)}
+
+  /* 詳細頁 */
+  .dt{padding:2px 2px 6px}
+  .dt .lbl{font-size:12.5px;color:var(--terra);font-weight:600}
+  .dt .d-nm{font-family:var(--serif);font-weight:900;font-size:23px;line-height:1.3;margin-top:6px;color:var(--jade-deep)}
+  .dt .vn{font-size:13px;color:var(--muted);margin-top:3px}
+  .dt .sb{font-size:14.5px;line-height:1.65;margin-top:10px}
+  .dt .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+  .dt .acts .go{grid-column:1/-1}
+  .dt .legrow{padding:10px 0 0;min-height:0;border:0;margin-top:14px;border-top:1px solid var(--line)}
+  .dt .legrow::before,.dt .legrow .lg-ic{display:none}
+
+  @media (max-width:520px){
+    .legrow{padding-left:80px;padding-right:13px}
+    .legrow::before{left:62px}
+    .legrow .lg-ic{left:52px}
+  }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -306,6 +386,7 @@
 <div class="wrap">
 
 <header>
+  <div class="tiles" aria-hidden="true"></div>
   <div class="eyebrow"><b>SÀI GÒN · 胡志明市</b><span>2026 · 12/18 – 12/22 · 5 天 4 夜 · 8 人行</span></div>
   <div class="hero">
     <div class="h1">
@@ -324,7 +405,7 @@
 
 <main id="view"></main>
 
-<footer>Sài Gòn 2026 · 點勾勾記錄完成 · 左右滑動換天</footer>
+<footer>Sài Gòn 2026 · 點勾勾記錄完成 · 點卡片看詳細 · 左右滑動換天</footer>
 </div>
 
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="詳細資訊">
@@ -773,6 +854,35 @@ function itemActs(it,big){
   return a;
 }
 
+/* 行程列只放主要按鈕：導航（和找入口圖解），其他收進詳細頁 */
+function rowActs(it,ij){
+  let a='';
+  const dest=it.nav===false?null:(it.to||it.q);
+  if(dest) a+=pillGo(dest,it.mode,it.tl?'導航到 '+it.tl:'導航');
+  if(it.guide) a+=pillGuide(it.guide);
+  a+='<button class="pill more" data-more="'+ij+'">詳細 ›</button>';
+  return a;
+}
+function legHTML(t){
+  const m=String(t).match(/^(\S+)\s+(.*)$/);
+  const ic=m && !/[A-Za-z0-9\u4e00-\u9fff]/.test(m[1]) ? m[1] : '';
+  return '<div class="legrow">'+(ic?'<span class="lg-ic" aria-hidden="true">'+ic+'</span>':'')+'<span>'+esc(ic?m[2]:t)+'</span></div>';
+}
+function detailHTML(ij){
+  const [i,j]=ij.split('-').map(Number), day=TRIP[i], it=day&&day.items[j];
+  if(!it) return '';
+  return '<div class="dt"><div class="lbl">D'+(i+1)+' · '+day.d+'（'+day.w+'）'+(it.t?' · '+esc(it.t):'')+(it.alt?' · '+esc(it.alt):'')+'</div>'+
+    '<div class="d-nm">'+it.ic+' '+esc(it.nm)+'</div>'+
+    (it.vn?'<div class="vn">'+esc(it.vn)+'</div>':'')+
+    (it.warn?'<div class="warn">'+esc(it.warn)+'</div> ':'')+
+    (it.ok?'<div class="okb">'+esc(it.ok)+'</div>':'')+
+    (it.sb?'<div class="sb">'+esc(it.sb)+'</div>':'')+
+    (it.addr?'<div class="vn" style="margin-top:8px">📍 '+esc(it.addr)+'</div>':'')+
+    '<div class="acts">'+itemActs(it,true)+'</div>'+
+    (it.nxt?legHTML('下一段：'+it.nxt):'')+
+    '</div>';
+}
+
 /* ================= 分頁 ================= */
 let CUR=0;
 function renderNav(){
@@ -788,7 +898,7 @@ function renderNav(){
     nav.appendChild(b);
   });
   const b=document.createElement('button');
-  b.innerHTML='<b>INFO</b><small>準備・工具</small>';
+  b.innerHTML='<b>INFO</b><small>準備工具</small>';
   b.setAttribute('aria-selected', CUR===TRIP.length?'true':'false');
   b.onclick=()=>go(TRIP.length);
   nav.appendChild(b);
@@ -845,23 +955,22 @@ function renderDay(i){
   }
   h+='<div class="list">';
   day.items.forEach((it,j)=>{
-    const acts=itemActs(it,false);
+    const acts=rowActs(it,i+'-'+j);
     if(it.alt){
-      h+='<div class="it alt">'+
+      h+='<div class="it alt" data-ij="'+i+'-'+j+'">'+
          '<div class="ic '+it.k+'">'+it.ic+'</div>'+
          '<div class="c">'+
            '<div class="t"><span class="tag alt">'+esc(it.alt)+'</span></div>'+
            '<div class="nm">'+esc(it.nm)+'</div>'+
            (it.sb?'<div class="sb">'+esc(it.sb)+'</div>':'')+
            (acts?'<div class="acts">'+acts+'</div>':'')+
-           (it.nxt?'<div class="leg">↳ '+esc(it.nxt)+'</div>':'')+
-         '</div></div>';
+         '</div></div>'+(it.nxt?legHTML(it.nxt):'');
       return;
     }
     const id=i+'-'+j, on=DONE[id]?'1':'0';
     const st=j===pr.cur?'now':j===pr.next?'next':'';
     const tag=st==='now'?'<span class="tag now">NOW</span>':st==='next'?'<span class="tag next">NEXT</span>':'';
-    h+='<div class="it'+(st==='now'?' now':'')+'" data-on="'+on+'" data-id="'+id+'">'+
+    h+='<div class="it'+(st==='now'?' now':'')+'" data-on="'+on+'" data-id="'+id+'" data-ij="'+id+'">'+
        '<div class="box" role="checkbox" aria-checked="'+(on==='1')+'" tabindex="0" aria-label="標記完成">'+CHECK+'</div>'+
        '<div class="ic '+it.k+'">'+it.ic+'</div>'+
        '<div class="c">'+
@@ -871,8 +980,7 @@ function renderDay(i){
          (it.ok?'<div class="okb">'+esc(it.ok)+'</div>':'')+
          (it.sb?'<div class="sb">'+esc(it.sb)+'</div>':'')+
          (acts?'<div class="acts">'+acts+'</div>':'')+
-         (it.nxt?'<div class="leg">↳ '+esc(it.nxt)+'</div>':'')+
-       '</div></div>';
+       '</div></div>'+(it.nxt?legHTML(it.nxt):'');
   });
   h+='</div></div>';
   return h;
@@ -1009,17 +1117,30 @@ function guideHTML(key){
 }
 /* 卡片開啟時推一筆瀏覽紀錄，讓手機的返回鍵／返回手勢是關卡片而不是離開頁面 */
 const HAS_HISTORY=typeof history!=='undefined' && !!history.pushState;
-function openSheet(html){
+/* 多層彈出頁：每開一層推一筆紀錄，返回一次退一層 */
+let SHEETS=[];
+function showTop(){
   const s=document.getElementById('sheet'), card=s.querySelector('.sheet-card');
-  document.getElementById('sheetBody').innerHTML=html;
-  if(s.hidden && HAS_HISTORY) history.pushState({sheet:1},'');
+  document.getElementById('sheetBody').innerHTML=SHEETS[SHEETS.length-1];
+  s.querySelector('[data-close]').textContent=SHEETS.length>1?'‹ 返回上一頁':'‹ 返回行程';
   s.hidden=false; card.scrollTop=0; card.style.transform='';
   document.body.classList.add('locked');
 }
-function hideSheet(){ document.getElementById('sheet').hidden=true; document.body.classList.remove('locked') }
+function openSheet(html){
+  if(!sheetOpen()) SHEETS=[];
+  SHEETS.push(html);
+  if(HAS_HISTORY) history.pushState({sheet:SHEETS.length},'');
+  showTop();
+}
+function popSheet(){
+  SHEETS.pop();
+  if(SHEETS.length) showTop();
+  else { document.getElementById('sheet').hidden=true; document.body.classList.remove('locked') }
+}
+function hideSheet(){ popSheet() }
 function closeSheet(){
   if(!sheetOpen()) return;
-  if(HAS_HISTORY && history.state && history.state.sheet) history.back(); else hideSheet();
+  if(HAS_HISTORY && history.state && history.state.sheet) history.back(); else popSheet();
 }
 const sheetOpen=()=>!document.getElementById('sheet').hidden;
 if(typeof window!=='undefined' && window.addEventListener){
@@ -1090,6 +1211,11 @@ document.addEventListener('click',e=>{
     const id=row.dataset.id;
     keepScroll(()=>{ if(DONE[id]) delete DONE[id]; else DONE[id]=1; save() });
     return;
+  }
+  const mo=e.target.closest('[data-more]'); if(mo){ openSheet(detailHTML(mo.dataset.more)); return }
+  const row=e.target.closest('.it[data-ij]');
+  if(row && !e.target.closest('a,button,[role="checkbox"]') && !(window.getSelection && String(window.getSelection()).length)){
+    openSheet(detailHTML(row.dataset.ij)); return;
   }
   const w=e.target.closest('[data-wish]');
   if(w){
