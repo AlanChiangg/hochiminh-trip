@@ -719,22 +719,28 @@ const TRIP = [
     date:'2026-12-22', d:'12/22', w:'二', title:'採買・回程', stay:[['sil',0],[null,900]],
     items:[
       {
-        t:'10:00', ic:'🧳', k:'stay', nm:'退房・寄放行李＆最後採買',
-        sb:'退房後行李先寄放 Silverland Sil 櫃檯｜步行約 8 分到高島屋 B2 超市（09:30 開門）買腰果、越南咖啡、Marou 巧克力',
-        nxt:'🚕 Grab 約 6–8 分（步行約 20 分）→ Quán Ngon 烤肉米線',
-        q:'Saigon Centre Takashimaya 65 Lê Lợi',
-        addr:'65 Lê Lợi, Bến Nghé, Quận 1, TP. Hồ Chí Minh', stay:'sil', mode:'walking'
+        t:'10:30', ic:'🧳', k:'stay', nm:'退房・寄放行李',
+        sb:'退房後行李先寄放 Silverland Sil 櫃檯，輕裝出門吃午餐',
+        nxt:'🚕 Grab 約 10 分 → Quán Ngon 烤肉米線',
+        q:HOTELS.sil.q, stay:'sil', mode:'walking', nav:false
       },
       {
-        t:'12:00', ic:'🍢', k:'food', nm:'午餐：Quán Ngon - Bún Chả Hà Nội（河內烤肉米線）',
+        t:'11:00', ic:'🍢', k:'food', nm:'午餐：Quán Ngon - Bún Chả Hà Nội（河內烤肉米線）',
         sb:'范五老背包客街一帶的河內風味 Bún Chả：炭烤豬肉片＋肉餅沾酸甜魚露配米線，炸春捲也很推｜兩層樓都有冷氣（營業 09:30–22:30，目前只查到一個來源）',
-        nxt:'🚕 Grab 約 10 分 → 回飯店領行李',
+        nxt:'🚕 Grab 約 6–8 分（步行約 20 分）→ 高島屋',
         q:'Quán Ngon - Bún Chả Hà Nội 209 Đề Thám',
         mapUrl:'https://www.google.com/maps/place/Qu%C3%A1n+Ngon+-+B%C3%BAn+Ch%E1%BA%A3+H%C3%A0+N%E1%BB%99i/@10.7677147,106.6936689,17z/data=!3m1!4b1!4m6!3m5!1s0x31752f1f75a5d6c9:0x31330ea41b7be069!8m2!3d10.7677147!4d106.6936689!16s%2Fg%2F11s8yfx7t0',
         addr:'209 Đề Thám, Phạm Ngũ Lão, Quận 1, TP. Hồ Chí Minh', mode:'driving'
       },
       {
-        t:'14:30', ic:'🏨', k:'stay', nm:'回飯店領行李、稍作休息',
+        t:'12:30', ic:'🛍️', k:'spot', nm:'最後採買：高島屋 B2 超市',
+        sb:'買腰果、越南咖啡、Marou 巧克力等伴手禮（09:30 開門）',
+        nxt:'🚶 步行約 8 分 → 回飯店整理行李',
+        q:'Saigon Centre Takashimaya 65 Lê Lợi',
+        addr:'65 Lê Lợi, Bến Nghé, Quận 1, TP. Hồ Chí Minh', mode:'walking'
+      },
+      {
+        t:'14:00', ic:'🏨', k:'stay', nm:'回飯店領行李、整理打包',
         sb:'檢查護照、退稅單與隨身物品',
         nxt:'🚗 15:00 準時搭機場接送，車程約 30–45 分 → 新山一機場',
         q:HOTELS.sil.q, stay:'sil', mode:'walking', tl:'飯店'
