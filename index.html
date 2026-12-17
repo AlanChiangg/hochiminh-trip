@@ -368,13 +368,17 @@
   .modebar button[aria-pressed="true"]{background:var(--jade);color:#fff;box-shadow:inset 0 -3px 0 var(--terra),0 4px 10px -6px rgba(23,79,65,.6)}
   .modebar button[aria-pressed="true"] i{filter:drop-shadow(0 1px 0 rgba(0,0,0,.15))}
   nav{top:var(--modeh,56px)}
-  /* 帳本：獨立的整頁圖層，上面是切換列、下面是帳本，不跟著行程頁捲動，避免被固定列蓋住 */
-  #ledger{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;background-color:var(--paper);background-image:var(--pat);background-size:40px 40px;
-    padding:calc(env(safe-area-inset-top) + 8px) 0 env(safe-area-inset-bottom)}
+  /* 帳本：跟主頁一樣上面是標題卡片、再來是切換列，下面接帳本，整頁剛好一個畫面高，「＋」一直看得到。
+     帳本往下捲或打開記帳視窗時，標題卡片收起來讓帳本變大；捲回最上面再出現 */
+  body.ledger-on{overflow:hidden;overscroll-behavior:none;padding-bottom:0}
+  body.ledger-on .wrap{display:flex;flex-direction:column;height:calc(100vh - env(safe-area-inset-top));height:calc(100dvh - env(safe-area-inset-top))}
+  body.ledger-on header{flex:none;transition:margin-top .28s ease,opacity .2s ease}
+  body.ledger-full header{margin-top:calc(-1 * var(--hh,320px));opacity:0;pointer-events:none}
+  body.ledger-on .modebar{flex:none;position:relative;top:0}
+  body.ledger-on #nav, body.ledger-on #view, body.ledger-on footer{display:none}
+  #ledger{margin:0 -16px;flex:1;min-height:0;display:flex;flex-direction:column}
   #ledger[hidden]{display:none}
-  #ledger .modebar{position:static;margin:0 16px 6px;flex:none}
   #ledger iframe{display:block;flex:1;min-height:0;width:100%;border:0;background:transparent}
-  body.ledger-on{overflow:hidden}
   footer::before{content:"";display:block;height:12px;margin:0 auto 14px;max-width:216px;background:var(--tile) 0 0/12px 12px repeat-x;opacity:.75;border-radius:2px}
 
   /* 移動時間：兩站之間的時間軸連接線 */
@@ -430,12 +434,7 @@
 <nav id="nav" aria-label="行程日期"></nav>
 
 <main id="view"></main>
-<div id="ledger" hidden>
-  <div class="modebar" role="group" aria-label="切換行程或帳本">
-    <button type="button" data-mode="trip" aria-pressed="false"><i aria-hidden="true">🗺️</i>行程</button>
-    <button type="button" data-mode="ledger" aria-pressed="true"><i aria-hidden="true">🧾</i>一起記帳</button>
-  </div>
-</div>
+<div id="ledger" hidden></div>
 
 <footer>Sài Gòn 2026 · 點勾勾記錄完成 · 點卡片看詳細 · 左右滑動換天</footer>
 </div>
@@ -1258,22 +1257,36 @@ function render(){
 function showLedger(on){
   const box=document.getElementById('ledger'), nav=document.getElementById('nav'), bar=document.getElementById('modebar');
   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===(on?'ledger':'trip'))));
-  if(!on) document.documentElement.style.setProperty('--modeh',(bar.offsetHeight+8)+'px');
-  box.hidden=!on;
+  document.documentElement.style.setProperty('--modeh',(bar.offsetHeight+8)+'px');
+  const was=!box.hidden; box.hidden=!on;
   document.body.classList.toggle('ledger-on',on);
-  if(!on) return;
+  if(!on){ ledgerFull(false); return }
   /* 每次需要載入都換一個新的 iframe（先設好網址再放進頁面），不在瀏覽紀錄多一筆。
      iPhone 的返回會退到 iframe 裡，萬一帳本變空白，切回來時就重建。 */
   let f=box.querySelector('iframe'), ok=false;
   try{ ok=!!f && /\/travel-ledger\//.test(f.contentWindow.location.pathname) }catch(e){ ok=!!f }
   if(!ok) loadLedger(box,f);
+  if(!was) window.scrollTo(0,0);   /* 剛切過來：跟主頁一樣從標題卡片開始 */
+  if(box._upd) box._upd();
+}
+/* 帳本往下捲或開著記帳視窗時收起標題卡片 */
+function ledgerFull(on){
+  const b=document.body; if(on===b.classList.contains('ledger-full')) return;
+  if(on){ const h=document.querySelector('header'), bar=document.getElementById('modebar');
+    document.documentElement.style.setProperty('--hh',Math.round(bar.getBoundingClientRect().top-h.getBoundingClientRect().top)+'px') }
+  b.classList.toggle('ledger-full',on);
 }
 function loadLedger(box,old){
   const f=document.createElement('iframe');
   f.title='一起記帳'; f.setAttribute('allow','clipboard-read; clipboard-write; web-share');
   f.src='../travel-ledger/?embed=1';
   f.addEventListener('load',()=>{ let ok=true; try{ ok=/\/travel-ledger\//.test(f.contentWindow.location.pathname) }catch(e){}
-    if(!ok && !box.hidden && f.isConnected) loadLedger(box,f) });
+    if(!ok && !box.hidden && f.isConnected){ loadLedger(box,f); return }
+    try{ const w=f.contentWindow, d=w.document;
+      box._upd=()=>{ if(MODE==='ledger' && f.isConnected) ledgerFull(w.scrollY>8 || d.body.classList.contains('locked')) };
+      w.addEventListener('scroll',box._upd,{passive:true});
+      new MutationObserver(box._upd).observe(d.body,{attributes:true,attributeFilter:['class']});
+      box._upd() }catch(e){} });
   if(old) old.replaceWith(f); else box.appendChild(f);
 }
 /* 進帳本時推一筆瀏覽紀錄，手機返回鍵／返回手勢回到行程 */
