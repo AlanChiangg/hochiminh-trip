@@ -435,7 +435,6 @@
     <button type="button" data-mode="trip" aria-pressed="false"><i aria-hidden="true">🗺️</i>行程</button>
     <button type="button" data-mode="ledger" aria-pressed="true"><i aria-hidden="true">🧾</i>一起記帳</button>
   </div>
-  <iframe title="一起記帳" allow="clipboard-read; clipboard-write; web-share"></iframe>
 </div>
 
 <footer>Sài Gòn 2026 · 點勾勾記錄完成 · 點卡片看詳細 · 左右滑動換天</footer>
@@ -1263,8 +1262,19 @@ function showLedger(on){
   box.hidden=!on;
   document.body.classList.toggle('ledger-on',on);
   if(!on) return;
-  const f=box.querySelector('iframe');
-  if(!f.getAttribute('src')) f.setAttribute('src','../travel-ledger/?embed=1');
+  /* 每次需要載入都換一個新的 iframe（先設好網址再放進頁面），不在瀏覽紀錄多一筆。
+     iPhone 的返回會退到 iframe 裡，萬一帳本變空白，切回來時就重建。 */
+  let f=box.querySelector('iframe'), ok=false;
+  try{ ok=!!f && /\/travel-ledger\//.test(f.contentWindow.location.pathname) }catch(e){ ok=!!f }
+  if(!ok) loadLedger(box,f);
+}
+function loadLedger(box,old){
+  const f=document.createElement('iframe');
+  f.title='一起記帳'; f.setAttribute('allow','clipboard-read; clipboard-write; web-share');
+  f.src='../travel-ledger/?embed=1';
+  f.addEventListener('load',()=>{ let ok=true; try{ ok=/\/travel-ledger\//.test(f.contentWindow.location.pathname) }catch(e){}
+    if(!ok && !box.hidden && f.isConnected) loadLedger(box,f) });
+  if(old) old.replaceWith(f); else box.appendChild(f);
 }
 /* 進帳本時推一筆瀏覽紀錄，手機返回鍵／返回手勢回到行程 */
 function setMode(m,push){
@@ -1272,7 +1282,8 @@ function setMode(m,push){
   MODE=m;
   if(m==='ledger' && push!==false && HAS_HISTORY) history.pushState({ledger:1},'');
   render();
-  if(m==='trip' && push!==false && HAS_HISTORY && history.state && history.state.ledger) history.back();
+  /* 不用 history.back()：iPhone 會把帳本 iframe 退回空白頁 */
+  if(m==='trip' && HAS_HISTORY && history.state && history.state.ledger) history.replaceState(null,'');
 }
 function go(i){
   if(i<0 || i>TRIP.length || i===CUR) return;
