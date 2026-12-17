@@ -56,6 +56,9 @@
     padding:env(safe-area-inset-top) 0 calc(48px + env(safe-area-inset-bottom));
   }
   body.locked{overflow:hidden;overscroll-behavior:none}
+  /* iPhone：不讓整頁左右晃 */
+  html,body{overflow-x:hidden;overscroll-behavior-x:none}
+  html.ledger-on{overflow:hidden;overscroll-behavior:none}
   .wrap{max-width:720px;margin:0 auto;padding:0 16px}
   a{color:var(--jade)}
   button{font:inherit}
@@ -1244,7 +1247,7 @@ async function copyText(text){
 }
 
 /* ================= 主流程 ================= */
-let MODE='trip';
+let MODE='trip', JOIN_HASH='';
 function render(){
   renderNav();
   const v=document.getElementById('view'), isL=MODE==='ledger';
@@ -1259,7 +1262,7 @@ function showLedger(on){
   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===(on?'ledger':'trip'))));
   document.documentElement.style.setProperty('--modeh',(bar.offsetHeight+8)+'px');
   const was=!box.hidden; box.hidden=!on;
-  document.body.classList.toggle('ledger-on',on);
+  document.body.classList.toggle('ledger-on',on); document.documentElement.classList.toggle('ledger-on',on);
   if(!on){ ledgerFull(false); return }
   /* 每次需要載入都換一個新的 iframe（先設好網址再放進頁面），不在瀏覽紀錄多一筆。
      iPhone 的返回會退到 iframe 裡，萬一帳本變空白，切回來時就重建。 */
@@ -1279,7 +1282,7 @@ function ledgerFull(on){
 function loadLedger(box,old){
   const f=document.createElement('iframe');
   f.title='一起記帳'; f.setAttribute('allow','clipboard-read; clipboard-write; web-share');
-  f.src='../travel-ledger/?embed=1';
+  f.src='../travel-ledger/?embed=1'+JOIN_HASH; JOIN_HASH='';
   f.addEventListener('load',()=>{ let ok=true; try{ ok=/\/travel-ledger\//.test(f.contentWindow.location.pathname) }catch(e){}
     if(!ok && !box.hidden && f.isConnected){ loadLedger(box,f); return }
     try{ const w=f.contentWindow, d=w.document;
@@ -1370,6 +1373,11 @@ document.addEventListener('keydown',e=>{
 RATE=load(RKEY,null);
 (function(){ const i=todayIdx(); if(i>=0) CUR=i })();
 countdown(); render();
+/* 旅伴點了帳本邀請連結（#join=…）：直接打開「一起記帳」加入。LINE 裡先保留網址，讓 a2hs.js 帶到 Safari */
+if(/^#join=/.test(location.hash) && !/\bLine\//i.test(navigator.userAgent)){
+  JOIN_HASH=location.hash; if(HAS_HISTORY) history.replaceState(null,'',location.pathname+location.search);
+  setMode('ledger');
+}
 setInterval(()=>{
   countdown();
   const a=document.activeElement;
