@@ -358,12 +358,19 @@
   .note{font-size:13px}
   .wish .sb{font-size:13px}
   footer{font-family:var(--sans);font-size:12px;letter-spacing:.04em;text-transform:none;padding-top:14px}
-  /* 七個分頁擠不下時橫向捲動，日期不換行 */
-  nav button{flex:1 0 auto;min-width:52px;padding-left:5px;padding-right:5px}
-  nav button small{white-space:nowrap}
-  /* 帳本分頁：iframe 佔滿導覽列以下的畫面 */
-  #ledger{margin:-16px -16px 0}
-  #ledger iframe{display:block;width:100%;border:0;background:var(--paper);height:calc(100vh - var(--navh,64px));height:calc(100dvh - var(--navh,64px))}
+  /* 頂部「行程／一起記帳」切換：帳本獨立在日期列之外 */
+  .modebar{position:sticky;top:0;z-index:22;display:flex;gap:6px;padding:5px;margin:0 0 8px;border-radius:999px;
+    background:rgba(255,253,248,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border:1px solid rgba(201,146,31,.38);box-shadow:0 8px 18px -14px rgba(30,42,38,.45)}
+  .modebar button{flex:1;appearance:none;border:0;border-radius:999px;background:none;padding:10px 8px;cursor:pointer;touch-action:manipulation;
+    display:flex;align-items:center;justify-content:center;gap:7px;font-family:var(--sans);font-size:16px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+  .modebar button i{font-style:normal;font-size:18px;line-height:1}
+  .modebar button[aria-pressed="true"]{background:var(--jade);color:#fff;box-shadow:inset 0 -3px 0 var(--terra),0 4px 10px -6px rgba(23,79,65,.6)}
+  .modebar button[aria-pressed="true"] i{filter:drop-shadow(0 1px 0 rgba(0,0,0,.15))}
+  nav{top:var(--modeh,56px)}
+  /* 帳本：iframe 佔滿切換列以下的畫面 */
+  #ledger{margin:0 -16px}
+  #ledger iframe{display:block;width:100%;border:0;background:var(--paper);height:calc(100vh - var(--modeh,56px));height:calc(100dvh - var(--modeh,56px))}
   footer::before{content:"";display:block;height:12px;margin:0 auto 14px;max-width:216px;background:var(--tile) 0 0/12px 12px repeat-x;opacity:.75;border-radius:2px}
 
   /* 移動時間：兩站之間的時間軸連接線 */
@@ -412,6 +419,10 @@
   </div>
 </header>
 
+<div class="modebar" id="modebar" role="group" aria-label="切換行程或帳本">
+  <button type="button" data-mode="trip" aria-pressed="true"><i aria-hidden="true">🗺️</i>行程</button>
+  <button type="button" data-mode="ledger" aria-pressed="false"><i aria-hidden="true">🧾</i>一起記帳</button>
+</div>
 <nav id="nav" aria-label="行程日期"></nav>
 
 <main id="view"></main>
@@ -943,13 +954,6 @@ function renderNav(){
   b.setAttribute('aria-selected', CUR===TRIP.length?'true':'false');
   b.onclick=()=>go(TRIP.length);
   nav.appendChild(b);
-  const lb=document.createElement('button');
-  lb.innerHTML='<b>帳本</b><small>一起記帳</small>';
-  lb.setAttribute('aria-selected', CUR===TRIP.length+1?'true':'false');
-  lb.onclick=()=>go(TRIP.length+1);
-  nav.appendChild(lb);
-  const on=nav.querySelector('[aria-selected="true"]');
-  if(on && nav.scrollWidth>nav.clientWidth) nav.scrollLeft=Math.max(0,on.offsetLeft-(nav.clientWidth-on.offsetWidth)/2);
 }
 
 function renderPrepCard(){
@@ -1192,8 +1196,11 @@ function closeSheet(){
 }
 const sheetOpen=()=>!document.getElementById('sheet').hidden;
 if(typeof window!=='undefined' && window.addEventListener){
-  window.addEventListener('popstate',()=>{ if(sheetOpen()) hideSheet() });
-  if(HAS_HISTORY && history.state && history.state.sheet) history.replaceState(null,'');
+  window.addEventListener('popstate',()=>{
+    if(sheetOpen()) hideSheet();
+    else if(MODE==='ledger' && !(history.state && history.state.ledger)){ MODE='trip'; render() }
+  });
+  if(HAS_HISTORY && history.state && (history.state.sheet || history.state.ledger)) history.replaceState(null,'');
 }
 
 /* 卡片在最上方時往下滑可關閉 */
@@ -1229,29 +1236,41 @@ async function copyText(text){
 }
 
 /* ================= 主流程 ================= */
+let MODE='trip';
 function render(){
   renderNav();
-  const v=document.getElementById('view'), isL=CUR===TRIP.length+1;
+  const v=document.getElementById('view'), isL=MODE==='ledger';
   showLedger(isL);
-  if(isL){ v.innerHTML=''; return }
+  if(isL) return;
   v.innerHTML = CUR<TRIP.length ? renderDay(CUR) : renderInfo();
   if(CUR===TRIP.length) bindConv();
 }
 /* 帳本分頁：同網域的出國記帳（travel-ledger）用 iframe 嵌進來，第一次切過來才載入，之後保留不重載。
    這個頁面本身不放任何金額；帳本資料要用旅伴邀請連結加入後才讀得到。 */
 function showLedger(on){
-  const box=document.getElementById('ledger'), nav=document.getElementById('nav');
+  const box=document.getElementById('ledger'), nav=document.getElementById('nav'), bar=document.getElementById('modebar');
+  bar.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===(on?'ledger':'trip'))));
+  document.documentElement.style.setProperty('--modeh',(bar.offsetHeight+8)+'px');
+  nav.style.display=on?'none':'';
   document.getElementById('view').hidden=on;
   document.querySelector('footer').hidden=on;
   box.hidden=!on;
   if(!on) return;
   const f=box.querySelector('iframe');
   if(!f.getAttribute('src')) f.setAttribute('src','../travel-ledger/?embed=1');
-  document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px');
-  if(window.scrollTo) requestAnimationFrame(()=>window.scrollTo(0,nav.offsetTop||0));
+}
+/* 進帳本時推一筆瀏覽紀錄，手機返回鍵／返回手勢回到行程 */
+function setMode(m,push){
+  if(m===MODE) return;
+  MODE=m;
+  if(m==='ledger' && push!==false && HAS_HISTORY) history.pushState({ledger:1},'');
+  render();
+  if(m==='trip' && push!==false && HAS_HISTORY && history.state && history.state.ledger) history.back();
+  const bar=document.getElementById('modebar');
+  if(m==='ledger' && window.scrollTo) requestAnimationFrame(()=>window.scrollTo(0,bar.offsetTop||0));
 }
 function go(i){
-  if(i<0 || i>TRIP.length+1 || i===CUR) return;
+  if(i<0 || i>TRIP.length || i===CUR) return;
   CUR=i; render();
   if(typeof window!=='undefined' && window.scrollTo){
     const nav=document.getElementById('nav'), top=nav.offsetTop||0;
@@ -1292,6 +1311,7 @@ document.addEventListener('click',e=>{
     const el=document.getElementById(gi.dataset.goinfo||'wishlist'); if(el) el.scrollIntoView({block:'start'});
     return;
   }
+  const md=e.target.closest('[data-mode]'); if(md){ setMode(md.dataset.mode); return }
   const cp=e.target.closest('[data-copy]'); if(cp){ copyText(cp.dataset.copy); return }
   const dv=e.target.closest('[data-drv]'); if(dv){ openSheet(driverHTML(dv.dataset.drv)); return }
   const gd=e.target.closest('[data-guide]'); if(gd){ openSheet(guideHTML(gd.dataset.guide)); return }
@@ -1324,7 +1344,7 @@ countdown(); render();
 setInterval(()=>{
   countdown();
   const a=document.activeElement;
-  if(CUR===todayIdx() && !sheetOpen() && !(a && a.tagName==='INPUT')) render();
+  if(MODE==='trip' && CUR===todayIdx() && !sheetOpen() && !(a && a.tagName==='INPUT')) render();
 },30000);
 
 /* 離線快取 */
