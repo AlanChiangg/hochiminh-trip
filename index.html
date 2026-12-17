@@ -1286,8 +1286,15 @@ function loadLedger(box,old){
   f.addEventListener('load',()=>{ let ok=true; try{ ok=/\/travel-ledger\//.test(f.contentWindow.location.pathname) }catch(e){}
     if(!ok && !box.hidden && f.isConnected){ loadLedger(box,f); return }
     try{ const w=f.contentWindow, d=w.document;
-      box._upd=()=>{ if(MODE==='ledger' && f.isConnected) ledgerFull(w.scrollY>8 || d.body.classList.contains('locked')) };
-      w.addEventListener('scroll',box._upd,{passive:true});
+      /* 只在捲動停下來後才決定收不收，而且內容夠長、收起後還能捲才收：
+         避免 iPhone 回彈時一收一放，整個畫面抖動 */
+      box._upd=()=>{ if(MODE!=='ledger' || !f.isConnected) return;
+        const full=document.body.classList.contains('ledger-full'), y=w.scrollY;
+        if(d.body.classList.contains('locked')){ ledgerFull(true); return }
+        if(!full){ const h=document.querySelector('header'), bar=document.getElementById('modebar'), hh=bar.getBoundingClientRect().top-h.getBoundingClientRect().top;
+          if(y>40 && d.documentElement.scrollHeight-w.innerHeight>hh+60) ledgerFull(true) }
+        else if(y<=2) ledgerFull(false) };
+      let tm=0; w.addEventListener('scroll',()=>{ clearTimeout(tm); tm=setTimeout(box._upd,160) },{passive:true});
       new MutationObserver(box._upd).observe(d.body,{attributes:true,attributeFilter:['class']});
       box._upd() }catch(e){} });
   if(old) old.replaceWith(f); else box.appendChild(f);
