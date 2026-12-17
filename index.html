@@ -383,7 +383,7 @@
   #ledger .lnav button{flex:1 1 0;border:0;margin:0;border-radius:999px;padding:9px 2px;font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.06em;line-height:1.3;color:var(--muted)}
   #ledger .lnav button[aria-selected="true"]{background:var(--jade);color:#fff}
   #ledger .lnav .nav-add{flex:none;background:var(--terra);color:#fff;padding:9px 14px;font-weight:700;letter-spacing:.04em;box-shadow:0 4px 10px -4px rgba(192,74,43,.6)}
-  html.ledger-lock #lnav{pointer-events:none;opacity:.5}
+  html.ledger-lock #lnav,html.ledger-lock .modebar{visibility:hidden}   /* 記帳視窗開著時全螢幕，上面的切換列先藏起來 */
   html.ledger-lock .a2hs-pill,html.ledger-lock .a2hs-bar{display:none!important}   /* 記帳視窗開著時不擋住它 */
   /* 帳本開著記帳視窗時，外層不能捲 */
   html.ledger-lock{overflow:hidden}
@@ -1268,7 +1268,7 @@ function showLedger(on){
   document.documentElement.style.setProperty('--modeh',(bar.offsetHeight+8)+'px');
   const was=!box.hidden; box.hidden=!on;
   document.body.classList.toggle('ledger-on',on);
-  if(!on){ ledgerLock(false); return }
+  if(!on){ try{ const w=box.querySelector('iframe').contentWindow; if(w.flowClose) w.flowClose() }catch(e){} ledgerLock(false); return }   /* 記帳到一半切到行程：先把視窗關掉，回來才不會卡住 */
   /* 每次需要載入都換一個新的 iframe（先設好網址再放進頁面），不在瀏覽紀錄多一筆。
      iPhone 的返回會退到 iframe 裡，萬一帳本變空白，切回來時就重建。 */
   let f=box.querySelector('iframe'), ok=false;
@@ -1289,7 +1289,14 @@ document.getElementById('lnav').addEventListener('click',e=>{
   const b=e.target.closest('button'), w=ledgerFrame(); if(!b||!w) return;
   try{ if(b.dataset.tab!=null) w.flowTab(b.dataset.tab); else if(b.hasAttribute('data-add')) w.flowAdd() }catch(err){}
 });
-window.ledgerTop=ledgerTop; window.ledgerLock=ledgerLock; window.ledgerNav=ledgerNav;
+/* 記帳視窗：外層捲到帳本（iframe）頂端，讓視窗蓋滿全螢幕 */
+function ledgerSheetTop(){ const f=document.querySelector('#ledger iframe'); return f?Math.max(0,Math.round(f.getBoundingClientRect().top+window.scrollY)):ledgerTop() }
+let SAFE_TOP=-1;
+function ledgerSafeTop(){
+  if(SAFE_TOP<0){ const d=document.createElement('div'); d.style.cssText='position:fixed;top:0;left:0;width:1px;visibility:hidden;height:env(safe-area-inset-top)'; document.body.appendChild(d); SAFE_TOP=d.offsetHeight; d.remove() }
+  return SAFE_TOP+8;
+}
+window.ledgerSheetTop=ledgerSheetTop; window.ledgerSafeTop=ledgerSafeTop; window.ledgerTop=ledgerTop; window.ledgerLock=ledgerLock; window.ledgerNav=ledgerNav;
 function loadLedger(box,old){
   const f=document.createElement('iframe');
   f.title='一起記帳'; f.setAttribute('allow','clipboard-read; clipboard-write; web-share');
