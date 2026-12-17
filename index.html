@@ -358,6 +358,12 @@
   .note{font-size:13px}
   .wish .sb{font-size:13px}
   footer{font-family:var(--sans);font-size:12px;letter-spacing:.04em;text-transform:none;padding-top:14px}
+  /* 七個分頁擠不下時橫向捲動，日期不換行 */
+  nav button{flex:1 0 auto;min-width:52px;padding-left:5px;padding-right:5px}
+  nav button small{white-space:nowrap}
+  /* 帳本分頁：iframe 佔滿導覽列以下的畫面 */
+  #ledger{margin:-16px -16px 0}
+  #ledger iframe{display:block;width:100%;border:0;background:var(--paper);height:calc(100vh - var(--navh,64px));height:calc(100dvh - var(--navh,64px))}
   footer::before{content:"";display:block;height:12px;margin:0 auto 14px;max-width:216px;background:var(--tile) 0 0/12px 12px repeat-x;opacity:.75;border-radius:2px}
 
   /* 移動時間：兩站之間的時間軸連接線 */
@@ -409,6 +415,7 @@
 <nav id="nav" aria-label="行程日期"></nav>
 
 <main id="view"></main>
+<div id="ledger" hidden><iframe title="一起記帳" allow="clipboard-read; clipboard-write; web-share"></iframe></div>
 
 <footer>Sài Gòn 2026 · 點勾勾記錄完成 · 點卡片看詳細 · 左右滑動換天</footer>
 </div>
@@ -936,6 +943,13 @@ function renderNav(){
   b.setAttribute('aria-selected', CUR===TRIP.length?'true':'false');
   b.onclick=()=>go(TRIP.length);
   nav.appendChild(b);
+  const lb=document.createElement('button');
+  lb.innerHTML='<b>帳本</b><small>一起記帳</small>';
+  lb.setAttribute('aria-selected', CUR===TRIP.length+1?'true':'false');
+  lb.onclick=()=>go(TRIP.length+1);
+  nav.appendChild(lb);
+  const on=nav.querySelector('[aria-selected="true"]');
+  if(on && nav.scrollWidth>nav.clientWidth) nav.scrollLeft=Math.max(0,on.offsetLeft-(nav.clientWidth-on.offsetWidth)/2);
 }
 
 function renderPrepCard(){
@@ -1217,12 +1231,27 @@ async function copyText(text){
 /* ================= 主流程 ================= */
 function render(){
   renderNav();
-  const v=document.getElementById('view');
+  const v=document.getElementById('view'), isL=CUR===TRIP.length+1;
+  showLedger(isL);
+  if(isL){ v.innerHTML=''; return }
   v.innerHTML = CUR<TRIP.length ? renderDay(CUR) : renderInfo();
   if(CUR===TRIP.length) bindConv();
 }
+/* 帳本分頁：同網域的出國記帳（travel-ledger）用 iframe 嵌進來，第一次切過來才載入，之後保留不重載。
+   這個頁面本身不放任何金額；帳本資料要用旅伴邀請連結加入後才讀得到。 */
+function showLedger(on){
+  const box=document.getElementById('ledger'), nav=document.getElementById('nav');
+  document.getElementById('view').hidden=on;
+  document.querySelector('footer').hidden=on;
+  box.hidden=!on;
+  if(!on) return;
+  const f=box.querySelector('iframe');
+  if(!f.getAttribute('src')) f.setAttribute('src','../travel-ledger/?embed=1');
+  document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px');
+  if(window.scrollTo) requestAnimationFrame(()=>window.scrollTo(0,nav.offsetTop||0));
+}
 function go(i){
-  if(i<0 || i>TRIP.length || i===CUR) return;
+  if(i<0 || i>TRIP.length+1 || i===CUR) return;
   CUR=i; render();
   if(typeof window!=='undefined' && window.scrollTo){
     const nav=document.getElementById('nav'), top=nav.offsetTop||0;
