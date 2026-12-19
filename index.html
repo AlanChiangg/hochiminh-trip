@@ -537,9 +537,9 @@ const TRIP = [
         t:'09:30', ic:'☕', k:'food', nm:'早餐：Little HaNoi Egg Coffee',
         sb:'飯店搭 Grab 約 8–10 分｜招牌雞蛋咖啡配吐司早午餐（營業 07:00–21:30），現場候位 8 人可能拆桌',
         nxt:'🚕 Grab 約 8–10 分（步行約 20 分）→ 郵政局＆書街',
-        q:'Little HaNoi Egg Coffee 119/5 Yersin',
+        q:'Little HaNoi Egg Coffee 167 Ký Con',
         mapUrl:'https://maps.app.goo.gl/ZjYgKcWZwTuGqGkJ9',
-        addr:'119/5 Yersin, Phạm Ngũ Lão, Quận 1, TP. Hồ Chí Minh', mode:'driving'
+        addr:'167 Ký Con, Bến Thành, Quận 1, TP. Hồ Chí Minh', mode:'driving'
       },
       {
         t:'10:45', ic:'🏤', k:'spot', nm:'西貢中心郵政局 ＆ 胡志明市書街',
@@ -645,7 +645,7 @@ const TRIP = [
         nxt:'🚕 戰利品全數入袋後 Grab 約 6–8 分（步行約 15 分）→ Phở Việt Nam',
         q:'Star Kitchen Opera House 74E Hai Bà Trưng',
         mapUrl:'https://maps.app.goo.gl/c73HQuGvPahJcH928',
-        addr:'74E Hai Bà Trưng, Phường Sài Gòn, TP. Hồ Chí Minh（Lê Thánh Tôn 路口轉角）', to:'74E Hai Bà Trưng, Phường Sài Gòn, Bến Nghé, Quận 1, TP. Hồ Chí Minh', mode:'walking'
+        addr:'74E Hai Bà Trưng, Phường Sài Gòn, TP. Hồ Chí Minh（Lê Thánh Tôn 路口轉角）', mode:'walking'
       },
       {
         t:'18:45', ic:'🍜', k:'food', nm:'晚餐：Phở Việt Nam（牛肉河粉）',
@@ -834,6 +834,47 @@ const INFO = {
 };
 
 /* ================= 工具 ================= */
+/* 每個地點在 Google 地圖上的店家定位：[緯度, 經度, 店家 cid]。2026-12-19 逐一打開 Google 地圖店家頁核對過。
+   導航用座標、地圖用店家頁，不再用文字讓 Google 猜（文字搜尋曾把 Êm Soul Spa 配到第五郡的餐廳）。 */
+const SPOT = {
+  "Tan Son Nhat International Airport":[10.8169828,106.6565808,'15632166657904551923'],
+  "Silverland Sil Hotel & Spa":[10.7800724,106.7038509,'103342390046241825'],
+  "Hưng Long Money Exchange 86 Mạc Thị Bưởi":[10.7747773,106.7039987,'14308208095901913654'],
+  "Bếp Cuốn Sài Gòn 76 Võ Văn Tần":[10.7765904,106.6900581,'14755159381059140509'],
+  "MoMo Spa Massage & Nails Premium 14A Ngô Văn Năm":[10.7811488,106.7065426,'5747702195082540922'],
+  "Little HaNoi Egg Coffee 167 Ký Con":[10.7684166,106.6972218,'8434155581479852804'],
+  "Saigon Central Post Office":[10.7799129,106.699902,'12752177036863445938'],
+  "Bếp Mẹ Ỉn 136/9 Lê Thánh Tôn":[10.7738567,106.6980798,'4999984471408903447'],
+  "Chợ Bến Thành":[10.7725168,106.6980208,'10190288580948819760'],
+  "Saigon Centre Takashimaya 65 Lê Lợi":[10.7729829,106.70067,'14856576148547578023'],
+  "Pizza 4P's 151B Hai Bà Trưng":[10.783116,106.6970677,'18363736624924181016'],
+  "ÊM SOUL SPA 212C Trần Hưng Đạo":[10.7625476,106.6902656,'8140743579615014339'],
+  "Bánh Mì Chấm Hung Tubes 315/18 Hai Bà Trưng":[10.789036,106.68968,'4933544081050976803'],
+  "Quán Thuý 94 Cũ 84 Đinh Tiên Hoàng":[10.7901546,106.6978458,'2610750245937094978'],
+  "Bánh Canh Cua 87 87 Trần Khắc Chân":[10.7947157,106.6908364,'3068834990855198305'],
+  "Nhà Ba Teria 72/17 Trần Quốc Toản":[10.7874978,106.6872779,'8194297469020873314'],
+  "Saigon Opera House 7 Công Trường Lam Sơn":[10.7766128,106.7031715,'6193911520574615099'],
+  "Star Kitchen Opera House 74E Hai Bà Trưng":[10.778613,106.7031135,'17941314184491040983'],
+  "Phở Việt Nam 14 Phạm Hồng Thái":[10.771386,106.6961339,'12075454229031395530'],
+  "STIR - Modern Classic Cocktail 136 Lê Thánh Tôn":[10.7737549,106.698056,'8342300524043507035'],
+  "Drinking & Healing 25 Hồ Tùng Mậu":[10.770513,106.70446,'7826620716105753030'],
+  "Layla - Eatery & Bar 63 Đông Du":[10.775405,106.7041467,'10884616841947725611'],
+  "Bò Né Bà Nũi 94 Nguyễn Thái Bình":[10.7685479,106.6988593,'14194176294383005816'],
+  "Cà phê Linh 1 Trương Định":[10.7713482,106.6964333,'4830101660997282810'],
+  "Bánh Mì Huynh Hoa 26 Lê Thị Riêng":[10.7715226,106.6923968,'7665333571196675420'],
+  "The Cafe Apartment 42 Nguyễn Huệ":[10.7740888,106.7040596,'16513907379818685863'],
+  "Saigon Port 5 Nguyễn Tất Thành":[10.7651324,106.7094215,'3074573232812783741'],
+  "Phở Miến Gà Kỳ Đồng 14/5 Bis Kỳ Đồng":[10.7839022,106.6819786,'5957026269828875323'],
+  "Landmark 81 Skyview 720A Điện Biên Phủ":[10.7951153,106.7221002,'3939612233067731661'],
+  "Serene Head Spa & Massage 54 Đông Du":[10.7763203,106.7046992,'13719755983101528130'],
+  "Quán Ngon - Bún Chả Hà Nội 209 Đề Thám":[10.7677147,106.6936689,'3545193429669240937'],
+  "Temple Leaf Spa Sauna 32 Thái Văn Lung, Quận 1, TP. Hồ Chí Minh":[10.7802634,106.7037118,'5122851388378500346'],
+  "Tan Dinh Church 289 Hai Bà Trưng, Quận 3, TP. Hồ Chí Minh":[10.7883359,106.6906789,'8699547463492745602'],
+  "Maison Marou 167-169 Calmette, Quận 1, TP. Hồ Chí Minh":[10.769494,106.697821,'1553739568733118892'],
+  "Independence Palace Ho Chi Minh":[10.7769942,106.6953021,'1695404177673260394'],
+  "War Remnants Museum Ho Chi Minh":[10.7795106,106.6920916,'8996304053010199722'],
+  "Phố Tây Bùi Viện":[10.767351,106.6938836,'17419937820716483494']
+};
 const KEY='saigon2026', WKEY='saigon2026-wish', PKEY='saigon2026-prep', RKEY='saigon2026-rate', TZ='Asia/Ho_Chi_Minh';
 const load=(k,d)=>{ try{ return JSON.parse(localStorage.getItem(k)||'null')||d }catch(e){ return d } };
 const store=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)) }catch(e){} };
@@ -847,10 +888,14 @@ const mapURL=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComp
 const navAddr=a=>String(a).replace(/^\s*\d+(st|nd|rd|th) Floor,\s*/i,'').replace(/（舊第\s*(\d+)\s*郡）/g,', Quận $1').replace(/（[^）]*）/g,'').replace(/\s*\(([^)]*?)(\s+cũ)?\)/g,', $1').replace(/\s+,/g,',').trim();
 const navTo=it=>{
   if(it.nav===false) return null;
+  const p=SPOT[it.q]||(typeof it.stay==='string'&&HOTELS[it.stay]?SPOT[HOTELS[it.stay].q]:null);
+  if(p) return p[0]+','+p[1];
   if(it.to) return it.to;
   const a=it.addr||(typeof it.stay==='string'&&HOTELS[it.stay]?HOTELS[it.stay].addr:'');
   return a?navAddr(a):(it.q||null);
 };
+const pinGo=q=>SPOT[q]?SPOT[q][0]+','+SPOT[q][1]:q;
+const pinMapURL=q=>SPOT[q]?'https://www.google.com/maps?cid='+SPOT[q][2]:mapURL(q);
 const dirURL=(q,mode)=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q)+'&travelmode='+(mode||'driving');
 const PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>';
 const GO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 21 3l-8.5 18-2-7.5z"/></svg>';
@@ -927,8 +972,8 @@ function itemActs(it,big){
   const dest=navTo(it);
   if(dest) a+=pillGo(dest,it.mode,it.tl?'導航到 '+it.tl:'導航',big);
   if(it.guide) a+=pillGuide(it.guide,big);
-  const mq=it.to||((it.addr||typeof it.stay==='string')?navTo(Object.assign({},it,{nav:true})):'');
-  if(mq) a+=pillMap(mq,it.ql,big);
+  const pq=SPOT[it.q]?it.q:(typeof it.stay==='string'&&HOTELS[it.stay]?HOTELS[it.stay].q:null);
+  if(pq&&SPOT[pq]) a+=pillMapUrl(pinMapURL(pq),it.ql,big);
   else if(it.mapUrl) a+=pillMapUrl(it.mapUrl,it.ql,big);
   else if(it.q) a+=pillMap(it.q,it.ql,big);
   if(it.addr) a+=pillCopy(it.addr,'複製地址',big);
@@ -1018,7 +1063,7 @@ function renderToday(i,now,pr){
   }
   if(hk && !(pr.next>=0 && day.items[pr.next].stay===hk)){
     const H=HOTELS[hk];
-    h+='<div class="quick">'+pillGo(navAddr(H.addr),'driving','回飯店',true)+pillDrv(hk,true)+'</div>';
+    h+='<div class="quick">'+pillGo(pinGo(H.q),'driving','回飯店',true)+pillDrv(hk,true)+'</div>';
   }
   return h+'</div>';
 }
@@ -1089,7 +1134,7 @@ function renderInfo(){
     const s=HOTELS[k];
     h+='<div class="kv"><div class="k">飯店</div><div class="v"><b>'+esc(s.nm)+'</b><em>'+esc(s.d)+'</em>'+
        '<em>'+esc(s.addr)+'</em><em>'+esc(s.near)+'</em>'+
-       '<div class="acts">'+pillGo(navAddr(s.addr),'driving','導航')+pillDrv(k)+pillCopy(s.addr)+pillMap(navAddr(s.addr))+pillTel(s.tel)+'</div></div></div>';
+       '<div class="acts">'+pillGo(pinGo(s.q),'driving','導航')+pillDrv(k)+pillCopy(s.addr)+pillMapUrl(pinMapURL(s.q))+pillTel(s.tel)+'</div></div></div>';
   });
   h+='</div>';
 
@@ -1115,7 +1160,7 @@ function renderInfo(){
   INFO.wish.forEach((w,j)=>{
     h+='<div class="wish" data-on="'+(WISH[j]?'1':'0')+'"><button class="star" data-wish="'+j+'" aria-label="標記想去">'+(WISH[j]?'★':'☆')+'</button>'+
        '<div><div class="nm">'+esc(w.nm)+'</div><div class="vn">'+esc(w.vn)+'</div><div class="sb">'+esc(w.sb)+'</div>'+
-       '<div class="acts">'+pillMap(w.q)+pillGo(w.q,'driving','導航')+'</div></div></div>';
+       '<div class="acts">'+pillMapUrl(pinMapURL(w.q))+pillGo(pinGo(w.q),'driving','導航')+'</div></div></div>';
   });
   h+='</div>';
 
@@ -1190,7 +1235,7 @@ function driverHTML(key){
          '<div class="addr">'+esc(H.addr)+'</div>'+
          '<div class="addr" style="font-size:16px;margin-top:6px">ĐT '+esc(H.tel)+'</div>'+
          '<div class="ask">Làm ơn chở tôi đến địa chỉ này.</div><div class="zh">（請載我到這個地址）</div>'+
-         '<div class="acts" style="margin-top:16px">'+pillCopy(H.addr)+pillTel(H.tel)+pillGo(navAddr(H.addr),'driving','導航')+'</div></div>';
+         '<div class="acts" style="margin-top:16px">'+pillCopy(H.addr)+pillTel(H.tel)+pillGo(pinGo(H.q),'driving','導航')+'</div></div>';
 }
 function guideHTML(key){
   const G=GUIDES[key]; if(!G) return '';
