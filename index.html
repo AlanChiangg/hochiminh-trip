@@ -638,7 +638,7 @@ const TRIP = [
         nxt:'🚕 戰利品全數入袋後 Grab 約 6–8 分（步行約 15 分）→ Phở Việt Nam',
         q:'Star Kitchen Opera House 74E Hai Bà Trưng',
         mapUrl:'https://maps.app.goo.gl/c73HQuGvPahJcH928',
-        addr:'74E Hai Bà Trưng, Phường Sài Gòn, TP. Hồ Chí Minh（Lê Thánh Tôn 路口轉角）', mode:'walking'
+        addr:'74E Hai Bà Trưng, Phường Sài Gòn, TP. Hồ Chí Minh（Lê Thánh Tôn 路口轉角）', to:'74E Hai Bà Trưng, Phường Sài Gòn, Bến Nghé, Quận 1, TP. Hồ Chí Minh', mode:'walking'
       },
       {
         t:'18:45', ic:'🍜', k:'food', nm:'晚餐：Phở Việt Nam（牛肉河粉）',
@@ -817,9 +817,9 @@ const INFO = {
   ],
   /* 備選景點與伴手禮名單：有空檔或宵夜可插，點星星標記想去的 */
   wish:[
-    {nm:'Temple Leaf Spa & Sauna', vn:'32 Thái Văn Lung', sb:'飯店旁邊走 1 分鐘、開到 23:30，按摩滿額時的備案', q:'Temple Leaf Spa Sauna 32 Thái Văn Lung'},
-    {nm:'新定教堂（粉紅教堂）', vn:'Nhà thờ Tân Định · 289 Hai Bà Trưng', sb:'就在 Day 3 早餐對面；週日 10:30–16:30 午休、週一公休，對面 Cộng Cà Phê 二樓可拍全景', q:'Tan Dinh Church 289 Hai Bà Trưng'},
-    {nm:'Maison Marou Saigon', vn:'167-169 Calmette', sb:'越南精品手工巧克力伴手禮與甜點咖啡廳', q:'Maison Marou Saigon'},
+    {nm:'Temple Leaf Spa & Sauna', vn:'32 Thái Văn Lung', sb:'飯店旁邊走 1 分鐘、開到 23:30，按摩滿額時的備案', q:'Temple Leaf Spa Sauna 32 Thái Văn Lung, Quận 1, TP. Hồ Chí Minh'},
+    {nm:'新定教堂（粉紅教堂）', vn:'Nhà thờ Tân Định · 289 Hai Bà Trưng', sb:'就在 Day 3 早餐對面；週日 10:30–16:30 午休、週一公休，對面 Cộng Cà Phê 二樓可拍全景', q:'Tan Dinh Church 289 Hai Bà Trưng, Quận 3, TP. Hồ Chí Minh'},
+    {nm:'Maison Marou Saigon', vn:'167-169 Calmette', sb:'越南精品手工巧克力伴手禮與甜點咖啡廳', q:'Maison Marou 167-169 Calmette, Quận 1, TP. Hồ Chí Minh'},
     {nm:'統一宮', vn:'Dinh Độc Lập', sb:'市中心南越總統府舊址（售票 08:00–15:30），有空檔可插', q:'Independence Palace Ho Chi Minh'},
     {nm:'戰爭遺跡博物館', vn:'Bảo tàng Chứng tích Chiến tranh', sb:'市中心越戰歷史展館（07:30–17:30），距統一宮步行 8 分鐘', q:'War Remnants Museum Ho Chi Minh'},
     {nm:'范五老背包客街', vn:'Phố Tây Bùi Viện', sb:'酒吧、夜生活，晚上想續攤可以來', q:'Phố Tây Bùi Viện'},
@@ -836,6 +836,14 @@ function keepScroll(fn){ const y=window.scrollY; fn(); render(); window.scrollTo
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mapURL=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+/* 導航以畫面上寫的地址為準：去掉樓層和中文附註，舊區名括號展開成一般地址 */
+const navAddr=a=>String(a).replace(/^\s*\d+(st|nd|rd|th) Floor,\s*/i,'').replace(/（舊第\s*(\d+)\s*郡）/g,', Quận $1').replace(/（[^）]*）/g,'').replace(/\s*\(([^)]*?)(\s+cũ)?\)/g,', $1').replace(/\s+,/g,',').trim();
+const navTo=it=>{
+  if(it.nav===false) return null;
+  if(it.to) return it.to;
+  const a=it.addr||(typeof it.stay==='string'&&HOTELS[it.stay]?HOTELS[it.stay].addr:'');
+  return a?navAddr(a):(it.q||null);
+};
 const dirURL=(q,mode)=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q)+'&travelmode='+(mode||'driving');
 const PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>';
 const GO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 21 3l-8.5 18-2-7.5z"/></svg>';
@@ -909,10 +917,12 @@ function pillCopy(text,label,big){ return '<button class="pill cp'+(big?' big':'
 
 function itemActs(it,big){
   let a='';
-  const dest=it.nav===false?null:(it.to||it.q);
+  const dest=navTo(it);
   if(dest) a+=pillGo(dest,it.mode,it.tl?'導航到 '+it.tl:'導航',big);
   if(it.guide) a+=pillGuide(it.guide,big);
-  if(it.mapUrl) a+=pillMapUrl(it.mapUrl,it.ql,big);
+  const mq=it.to||((it.addr||typeof it.stay==='string')?navTo(Object.assign({},it,{nav:true})):'');
+  if(mq) a+=pillMap(mq,it.ql,big);
+  else if(it.mapUrl) a+=pillMapUrl(it.mapUrl,it.ql,big);
   else if(it.q) a+=pillMap(it.q,it.ql,big);
   if(it.addr) a+=pillCopy(it.addr,'複製地址',big);
   if(it.stay) a+=pillDrv(it.stay,big);
@@ -925,7 +935,7 @@ function itemActs(it,big){
 /* 行程列只放主要按鈕：導航（和找入口圖解），其他收進詳細頁 */
 function rowActs(it,ij){
   let a='';
-  const dest=it.nav===false?null:(it.to||it.q);
+  const dest=navTo(it);
   if(dest) a+=pillGo(dest,it.mode,it.tl?'導航到 '+it.tl:'導航');
   if(it.guide) a+=pillGuide(it.guide);
   a+='<button class="pill more" data-more="'+ij+'">詳細 ›</button>';
@@ -1001,7 +1011,7 @@ function renderToday(i,now,pr){
   }
   if(hk && !(pr.next>=0 && day.items[pr.next].stay===hk)){
     const H=HOTELS[hk];
-    h+='<div class="quick">'+pillGo(H.q,'driving','回飯店',true)+pillDrv(hk,true)+'</div>';
+    h+='<div class="quick">'+pillGo(navAddr(H.addr),'driving','回飯店',true)+pillDrv(hk,true)+'</div>';
   }
   return h+'</div>';
 }
@@ -1072,7 +1082,7 @@ function renderInfo(){
     const s=HOTELS[k];
     h+='<div class="kv"><div class="k">飯店</div><div class="v"><b>'+esc(s.nm)+'</b><em>'+esc(s.d)+'</em>'+
        '<em>'+esc(s.addr)+'</em><em>'+esc(s.near)+'</em>'+
-       '<div class="acts">'+pillGo(s.q,'driving','導航')+pillDrv(k)+pillCopy(s.addr)+pillMap(s.q)+pillTel(s.tel)+'</div></div></div>';
+       '<div class="acts">'+pillGo(navAddr(s.addr),'driving','導航')+pillDrv(k)+pillCopy(s.addr)+pillMap(navAddr(s.addr))+pillTel(s.tel)+'</div></div></div>';
   });
   h+='</div>';
 
@@ -1173,7 +1183,7 @@ function driverHTML(key){
          '<div class="addr">'+esc(H.addr)+'</div>'+
          '<div class="addr" style="font-size:16px;margin-top:6px">ĐT '+esc(H.tel)+'</div>'+
          '<div class="ask">Làm ơn chở tôi đến địa chỉ này.</div><div class="zh">（請載我到這個地址）</div>'+
-         '<div class="acts" style="margin-top:16px">'+pillCopy(H.addr)+pillTel(H.tel)+pillGo(H.q,'driving','導航')+'</div></div>';
+         '<div class="acts" style="margin-top:16px">'+pillCopy(H.addr)+pillTel(H.tel)+pillGo(navAddr(H.addr),'driving','導航')+'</div></div>';
 }
 function guideHTML(key){
   const G=GUIDES[key]; if(!G) return '';
